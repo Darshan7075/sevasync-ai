@@ -1,0 +1,2074 @@
+{
+  "reports": [
+    {
+      "id": 1,
+      "case_id": "CASE-1000",
+      "title": "Medical emergency",
+      "description": "Urgent medical emergency reported in Vadodara. Immediate assistance needed for 20 citizens.",
+      "category": "Medical",
+      "location": "Ward 4, Vadodara",
+      "area": "Ward 4, Vadodara",
+      "latitude": 22.30878510690849,
+      "longitude": 73.11101344189493,
+      "priority": "Critical",
+      "urgencyScore": 99,
+      "affectedPeople": 20,
+      "requiredSkills": [
+        "Medical"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 101,
+      "createdAt": "2026-04-27T11:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 2,
+      "case_id": "CASE-1001",
+      "title": "Food kit needed",
+      "description": "Urgent food kit needed reported in Ahmedabad. Immediate assistance needed for 25 citizens.",
+      "category": "Food",
+      "location": "Sector 2, Ahmedabad",
+      "area": "Sector 2, Ahmedabad",
+      "latitude": 22.348899929892344,
+      "longitude": 73.14427156661696,
+      "priority": "High",
+      "urgencyScore": 73,
+      "affectedPeople": 25,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 102,
+      "createdAt": "2026-04-27T10:43:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 3,
+      "case_id": "CASE-1002",
+      "title": "Water shortage",
+      "description": "Urgent water shortage reported in Surat. Immediate assistance needed for 30 citizens.",
+      "category": "Water",
+      "location": "West Zone, Surat",
+      "area": "West Zone, Surat",
+      "latitude": 22.30815596171941,
+      "longitude": 73.11255241585721,
+      "priority": "High",
+      "urgencyScore": 77,
+      "affectedPeople": 30,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 103,
+      "createdAt": "2026-04-27T10:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 4,
+      "case_id": "CASE-1003",
+      "title": "Blood requirement",
+      "description": "Urgent blood requirement reported in Mumbai. Immediate assistance needed for 35 citizens.",
+      "category": "Blood",
+      "location": "Central, Mumbai",
+      "area": "Central, Mumbai",
+      "latitude": 22.308255261026147,
+      "longitude": 73.13867109824957,
+      "priority": "Critical",
+      "urgencyScore": 92,
+      "affectedPeople": 35,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 104,
+      "createdAt": "2026-04-27T09:43:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 5,
+      "case_id": "CASE-1004",
+      "title": "Shelter support",
+      "description": "Urgent shelter support reported in Delhi. Immediate assistance needed for 40 citizens.",
+      "category": "Shelter",
+      "location": "North, Delhi",
+      "area": "North, Delhi",
+      "latitude": 22.339352285190298,
+      "longitude": 73.12780917068397,
+      "priority": "High",
+      "urgencyScore": 83,
+      "affectedPeople": 40,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 105,
+      "createdAt": "2026-04-27T09:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 6,
+      "case_id": "CASE-1005",
+      "title": "Flood rescue help",
+      "description": "Urgent flood rescue help reported in Pune. Immediate assistance needed for 45 citizens.",
+      "category": "Flood",
+      "location": "Ward 4, Pune",
+      "area": "Ward 4, Pune",
+      "latitude": 22.341433783117054,
+      "longitude": 73.11137709972668,
+      "priority": "Critical",
+      "urgencyScore": 94,
+      "affectedPeople": 45,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 106,
+      "createdAt": "2026-04-27T08:43:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 7,
+      "case_id": "CASE-1006",
+      "title": "Elderly care support",
+      "description": "Urgent elderly care support reported in Jaipur. Immediate assistance needed for 50 citizens.",
+      "category": "Elderly",
+      "location": "Sector 2, Jaipur",
+      "area": "Sector 2, Jaipur",
+      "latitude": 22.323800715890567,
+      "longitude": 73.13313129968608,
+      "priority": "Medium",
+      "urgencyScore": 55,
+      "affectedPeople": 50,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 107,
+      "createdAt": "2026-04-27T08:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 8,
+      "case_id": "CASE-1007",
+      "title": "Women safety support",
+      "description": "Urgent women safety support reported in Vadodara. Immediate assistance needed for 55 citizens.",
+      "category": "Women",
+      "location": "West Zone, Vadodara",
+      "area": "West Zone, Vadodara",
+      "latitude": 22.323791847448962,
+      "longitude": 73.14836052214936,
+      "priority": "High",
+      "urgencyScore": 81,
+      "affectedPeople": 55,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 108,
+      "createdAt": "2026-04-27T07:43:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 9,
+      "case_id": "CASE-1008",
+      "title": "Medicine delivery",
+      "description": "Urgent medicine delivery reported in Ahmedabad. Immediate assistance needed for 60 citizens.",
+      "category": "Medicine",
+      "location": "Central, Ahmedabad",
+      "area": "Central, Ahmedabad",
+      "latitude": 22.3121031897983,
+      "longitude": 73.1459851079876,
+      "priority": "Medium",
+      "urgencyScore": 53,
+      "affectedPeople": 60,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 109,
+      "createdAt": "2026-04-27T07:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 10,
+      "case_id": "CASE-1009",
+      "title": "Medical emergency",
+      "description": "Urgent medical emergency reported in Surat. Immediate assistance needed for 65 citizens.",
+      "category": "Medical",
+      "location": "North, Surat",
+      "area": "North, Surat",
+      "latitude": 22.344973212040085,
+      "longitude": 73.14866365176681,
+      "priority": "Critical",
+      "urgencyScore": 99,
+      "affectedPeople": 65,
+      "requiredSkills": [
+        "Medical"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 110,
+      "createdAt": "2026-04-27T06:43:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 11,
+      "case_id": "CASE-1010",
+      "title": "Food kit needed",
+      "description": "Urgent food kit needed reported in Mumbai. Immediate assistance needed for 70 citizens.",
+      "category": "Food",
+      "location": "Ward 4, Mumbai",
+      "area": "Ward 4, Mumbai",
+      "latitude": 22.305482443063667,
+      "longitude": 73.11408719447283,
+      "priority": "High",
+      "urgencyScore": 75,
+      "affectedPeople": 70,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 111,
+      "createdAt": "2026-04-27T06:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 12,
+      "case_id": "CASE-1011",
+      "title": "Water shortage",
+      "description": "Urgent water shortage reported in Delhi. Immediate assistance needed for 75 citizens.",
+      "category": "Water",
+      "location": "Sector 2, Delhi",
+      "area": "Sector 2, Delhi",
+      "latitude": 22.33830273474017,
+      "longitude": 73.126276992204,
+      "priority": "High",
+      "urgencyScore": 84,
+      "affectedPeople": 75,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 112,
+      "createdAt": "2026-04-27T05:43:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 13,
+      "case_id": "CASE-1012",
+      "title": "Blood requirement",
+      "description": "Urgent blood requirement reported in Pune. Immediate assistance needed for 80 citizens.",
+      "category": "Blood",
+      "location": "West Zone, Pune",
+      "area": "West Zone, Pune",
+      "latitude": 22.342293422722996,
+      "longitude": 73.12793317009566,
+      "priority": "Critical",
+      "urgencyScore": 91,
+      "affectedPeople": 80,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 113,
+      "createdAt": "2026-04-27T05:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 14,
+      "case_id": "CASE-1013",
+      "title": "Shelter support",
+      "description": "Urgent shelter support reported in Jaipur. Immediate assistance needed for 85 citizens.",
+      "category": "Shelter",
+      "location": "Central, Jaipur",
+      "area": "Central, Jaipur",
+      "latitude": 22.336481342828964,
+      "longitude": 73.13460836601648,
+      "priority": "High",
+      "urgencyScore": 75,
+      "affectedPeople": 85,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 114,
+      "createdAt": "2026-04-27T04:43:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 15,
+      "case_id": "CASE-1014",
+      "title": "Flood rescue help",
+      "description": "Urgent flood rescue help reported in Vadodara. Immediate assistance needed for 90 citizens.",
+      "category": "Flood",
+      "location": "North, Vadodara",
+      "area": "North, Vadodara",
+      "latitude": 22.325084637169443,
+      "longitude": 73.10521448547236,
+      "priority": "Critical",
+      "urgencyScore": 99,
+      "affectedPeople": 90,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Assigned",
+      "assignedVolunteerId": 115,
+      "createdAt": "2026-04-27T04:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 16,
+      "case_id": "CASE-1015",
+      "title": "Elderly care support",
+      "description": "Urgent elderly care support reported in Ahmedabad. Immediate assistance needed for 95 citizens.",
+      "category": "Elderly",
+      "location": "Ward 4, Ahmedabad",
+      "area": "Ward 4, Ahmedabad",
+      "latitude": 22.331526744279483,
+      "longitude": 73.1276586483251,
+      "priority": "Medium",
+      "urgencyScore": 51,
+      "affectedPeople": 95,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Awaiting Assignment",
+      "assignedVolunteerId": null,
+      "createdAt": "2026-04-27T03:43:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 17,
+      "case_id": "CASE-1016",
+      "title": "Women safety support",
+      "description": "Urgent women safety support reported in Surat. Immediate assistance needed for 100 citizens.",
+      "category": "Women",
+      "location": "Sector 2, Surat",
+      "area": "Sector 2, Surat",
+      "latitude": 22.306645981884316,
+      "longitude": 73.13847009453427,
+      "priority": "High",
+      "urgencyScore": 73,
+      "affectedPeople": 100,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Awaiting Assignment",
+      "assignedVolunteerId": null,
+      "createdAt": "2026-04-27T03:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 18,
+      "case_id": "CASE-1017",
+      "title": "Medicine delivery",
+      "description": "Urgent medicine delivery reported in Mumbai. Immediate assistance needed for 105 citizens.",
+      "category": "Medicine",
+      "location": "West Zone, Mumbai",
+      "area": "West Zone, Mumbai",
+      "latitude": 22.333406035136488,
+      "longitude": 73.11505246976196,
+      "priority": "Medium",
+      "urgencyScore": 60,
+      "affectedPeople": 105,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Awaiting Assignment",
+      "assignedVolunteerId": null,
+      "createdAt": "2026-04-27T02:43:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 19,
+      "case_id": "CASE-1018",
+      "title": "Medical emergency",
+      "description": "Urgent medical emergency reported in Delhi. Immediate assistance needed for 110 citizens.",
+      "category": "Medical",
+      "location": "Central, Delhi",
+      "area": "Central, Delhi",
+      "latitude": 22.31123889581475,
+      "longitude": 73.12475212488108,
+      "priority": "Critical",
+      "urgencyScore": 92,
+      "affectedPeople": 110,
+      "requiredSkills": [
+        "Medical"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Awaiting Assignment",
+      "assignedVolunteerId": null,
+      "createdAt": "2026-04-27T02:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 20,
+      "case_id": "CASE-1019",
+      "title": "Food kit needed",
+      "description": "Urgent food kit needed reported in Pune. Immediate assistance needed for 115 citizens.",
+      "category": "Food",
+      "location": "North, Pune",
+      "area": "North, Pune",
+      "latitude": 22.311220032778284,
+      "longitude": 73.11689027868681,
+      "priority": "High",
+      "urgencyScore": 83,
+      "affectedPeople": 115,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Awaiting Assignment",
+      "assignedVolunteerId": null,
+      "createdAt": "2026-04-27T01:43:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 21,
+      "case_id": "CASE-1020",
+      "title": "Water shortage",
+      "description": "Urgent water shortage reported in Jaipur. Immediate assistance needed for 120 citizens.",
+      "category": "Water",
+      "location": "Ward 4, Jaipur",
+      "area": "Ward 4, Jaipur",
+      "latitude": 22.34400844506593,
+      "longitude": 73.1484821625032,
+      "priority": "High",
+      "urgencyScore": 70,
+      "affectedPeople": 120,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Awaiting Assignment",
+      "assignedVolunteerId": null,
+      "createdAt": "2026-04-27T01:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 22,
+      "case_id": "CASE-1021",
+      "title": "Blood requirement",
+      "description": "Urgent blood requirement reported in Vadodara. Immediate assistance needed for 125 citizens.",
+      "category": "Blood",
+      "location": "Sector 2, Vadodara",
+      "area": "Sector 2, Vadodara",
+      "latitude": 22.32763982431828,
+      "longitude": 73.11196326784764,
+      "priority": "Critical",
+      "urgencyScore": 99,
+      "affectedPeople": 125,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Awaiting Assignment",
+      "assignedVolunteerId": null,
+      "createdAt": "2026-04-27T00:43:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 23,
+      "case_id": "CASE-1022",
+      "title": "Shelter support",
+      "description": "Urgent shelter support reported in Ahmedabad. Immediate assistance needed for 130 citizens.",
+      "category": "Shelter",
+      "location": "West Zone, Ahmedabad",
+      "area": "West Zone, Ahmedabad",
+      "latitude": 22.3098175813903,
+      "longitude": 73.11498259933262,
+      "priority": "High",
+      "urgencyScore": 76,
+      "affectedPeople": 130,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Awaiting Assignment",
+      "assignedVolunteerId": null,
+      "createdAt": "2026-04-27T00:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 24,
+      "case_id": "CASE-1023",
+      "title": "Flood rescue help",
+      "description": "Urgent flood rescue help reported in Surat. Immediate assistance needed for 135 citizens.",
+      "category": "Flood",
+      "location": "Central, Surat",
+      "area": "Central, Surat",
+      "latitude": 22.334873564706132,
+      "longitude": 73.14507995075803,
+      "priority": "Critical",
+      "urgencyScore": 98,
+      "affectedPeople": 135,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Awaiting Assignment",
+      "assignedVolunteerId": null,
+      "createdAt": "2026-04-26T23:43:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    },
+    {
+      "id": 25,
+      "case_id": "CASE-1024",
+      "title": "Elderly care support",
+      "description": "Urgent elderly care support reported in Mumbai. Immediate assistance needed for 140 citizens.",
+      "category": "Elderly",
+      "location": "North, Mumbai",
+      "area": "North, Mumbai",
+      "latitude": 22.34486450132495,
+      "longitude": 73.11540628931311,
+      "priority": "Medium",
+      "urgencyScore": 61,
+      "affectedPeople": 140,
+      "requiredSkills": [
+        "General"
+      ],
+      "requiredResources": [
+        "Standard Kit"
+      ],
+      "status": "Awaiting Assignment",
+      "assignedVolunteerId": null,
+      "createdAt": "2026-04-26T23:13:06.888Z",
+      "updatedAt": "2026-04-27T11:13:06.888Z"
+    }
+  ],
+  "volunteers": [
+    {
+      "id": 101,
+      "name": "Ishaan Khatter",
+      "phone": "+91 98765 10000",
+      "email": "ishaan.khatter@sevasync.ai",
+      "role": "Medical",
+      "skills": [
+        "Medical",
+        "Rescue"
+      ],
+      "location": "Vadodara Central, Vadodara",
+      "latitude": 22.30085853582768,
+      "longitude": 73.1860941120398,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.4,
+      "activeTasks": 1,
+      "completedTasks": 5,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Ishaan Khatter",
+      "updatedAt": "2026-04-27T10:57:23.571Z"
+    },
+    {
+      "id": 102,
+      "name": "Amit Singh",
+      "phone": "+91 98765 10001",
+      "email": "amit.singh@sevasync.ai",
+      "role": "Rescue",
+      "skills": [
+        "Rescue",
+        "Food Distribution",
+        "Logistics"
+      ],
+      "location": "Ajwa Road, Ahmedabad",
+      "latitude": 22.37692953219589,
+      "longitude": 73.16044187682553,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.3,
+      "activeTasks": 1,
+      "completedTasks": 2,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Amit Singh",
+      "updatedAt": "2026-04-27T11:02:50.737Z"
+    },
+    {
+      "id": 103,
+      "name": "Arjun Kapoor",
+      "phone": "+91 98765 10002",
+      "email": "arjun.kapoor@sevasync.ai",
+      "role": "Food Distribution",
+      "skills": [
+        "Food Distribution",
+        "Logistics"
+      ],
+      "location": "Gotri Road, Surat",
+      "latitude": 22.35585016715718,
+      "longitude": 73.13966594639395,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.6,
+      "activeTasks": 1,
+      "completedTasks": 2,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Arjun Kapoor",
+      "updatedAt": "2026-04-27T10:27:38.461Z"
+    },
+    {
+      "id": 104,
+      "name": "Priya Patel",
+      "phone": "+91 98765 10003",
+      "email": "priya.patel@sevasync.ai",
+      "role": "Logistics",
+      "skills": [
+        "Logistics",
+        "Driving",
+        "First Aid"
+      ],
+      "location": "Alkapuri, Mumbai",
+      "latitude": 22.36162702407104,
+      "longitude": 73.19548286998926,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.3,
+      "activeTasks": 1,
+      "completedTasks": 11,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Priya Patel",
+      "updatedAt": "2026-04-27T10:48:53.623Z"
+    },
+    {
+      "id": 105,
+      "name": "Karan Sharma",
+      "phone": "+91 98765 10004",
+      "email": "karan.sharma@sevasync.ai",
+      "role": "Driving",
+      "skills": [
+        "Driving",
+        "First Aid"
+      ],
+      "location": "Sector 10, Delhi",
+      "latitude": 22.35671813722101,
+      "longitude": 73.1138923267814,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.3,
+      "activeTasks": 1,
+      "completedTasks": 9,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Karan Sharma",
+      "updatedAt": "2026-04-27T10:14:40.665Z"
+    },
+    {
+      "id": 106,
+      "name": "Neha Shah",
+      "phone": "+91 98765 10005",
+      "email": "neha.shah@sevasync.ai",
+      "role": "First Aid",
+      "skills": [
+        "First Aid",
+        "Shelter Support",
+        "Medical"
+      ],
+      "location": "Karelibaug, Pune",
+      "latitude": 22.313584616819945,
+      "longitude": 73.1233838543439,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.9,
+      "activeTasks": 1,
+      "completedTasks": 2,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Neha Shah",
+      "updatedAt": "2026-04-27T10:30:42.821Z"
+    },
+    {
+      "id": 107,
+      "name": "Rahul Sharma",
+      "phone": "+91 98765 10006",
+      "email": "rahul.sharma@sevasync.ai",
+      "role": "Shelter Support",
+      "skills": [
+        "Shelter Support",
+        "Medical"
+      ],
+      "location": "Waghodia Road, Jaipur",
+      "latitude": 22.308378416474156,
+      "longitude": 73.12269739636704,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.5,
+      "activeTasks": 1,
+      "completedTasks": 4,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Rahul Sharma",
+      "updatedAt": "2026-04-27T10:26:02.620Z"
+    },
+    {
+      "id": 108,
+      "name": "Sneha Verma",
+      "phone": "+91 98765 10007",
+      "email": "sneha.verma@sevasync.ai",
+      "role": "Medical",
+      "skills": [
+        "Medical",
+        "Rescue",
+        "Food Distribution"
+      ],
+      "location": "Sayajigunj, Vadodara",
+      "latitude": 22.393998374237977,
+      "longitude": 73.18658450720193,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.4,
+      "activeTasks": 1,
+      "completedTasks": 7,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sneha Verma",
+      "updatedAt": "2026-04-27T11:12:37.806Z"
+    },
+    {
+      "id": 109,
+      "name": "Vikram Rathore",
+      "phone": "+91 98765 10008",
+      "email": "vikram.rathore@sevasync.ai",
+      "role": "Rescue",
+      "skills": [
+        "Rescue",
+        "Food Distribution"
+      ],
+      "location": "Vadodara Central, Ahmedabad",
+      "latitude": 22.321714237772845,
+      "longitude": 73.19037788896127,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.2,
+      "activeTasks": 1,
+      "completedTasks": 12,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Vikram Rathore",
+      "updatedAt": "2026-04-27T10:25:50.619Z"
+    },
+    {
+      "id": 110,
+      "name": "Sanya Mirza",
+      "phone": "+91 98765 10009",
+      "email": "sanya.mirza@sevasync.ai",
+      "role": "Food Distribution",
+      "skills": [
+        "Food Distribution",
+        "Logistics",
+        "Driving"
+      ],
+      "location": "Ajwa Road, Surat",
+      "latitude": 22.330627004264983,
+      "longitude": 73.11702464429001,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.4,
+      "activeTasks": 1,
+      "completedTasks": 10,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sanya Mirza",
+      "updatedAt": "2026-04-27T10:13:39.938Z"
+    },
+    {
+      "id": 111,
+      "name": "Kriti Sanon",
+      "phone": "+91 98765 10010",
+      "email": "kriti.sanon@sevasync.ai",
+      "role": "Logistics",
+      "skills": [
+        "Logistics",
+        "Driving"
+      ],
+      "location": "Gotri Road, Mumbai",
+      "latitude": 22.354877361663736,
+      "longitude": 73.13585918145665,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.7,
+      "activeTasks": 1,
+      "completedTasks": 1,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Kriti Sanon",
+      "updatedAt": "2026-04-27T10:44:22.442Z"
+    },
+    {
+      "id": 112,
+      "name": "Ranbir Kapoor",
+      "phone": "+91 98765 10011",
+      "email": "ranbir.kapoor@sevasync.ai",
+      "role": "Driving",
+      "skills": [
+        "Driving",
+        "First Aid",
+        "Shelter Support"
+      ],
+      "location": "Alkapuri, Delhi",
+      "latitude": 22.3344553613068,
+      "longitude": 73.17435057893205,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.7,
+      "activeTasks": 1,
+      "completedTasks": 1,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Ranbir Kapoor",
+      "updatedAt": "2026-04-27T11:02:27.971Z"
+    },
+    {
+      "id": 113,
+      "name": "Alia Bhatt",
+      "phone": "+91 98765 10012",
+      "email": "alia.bhatt@sevasync.ai",
+      "role": "First Aid",
+      "skills": [
+        "First Aid",
+        "Shelter Support"
+      ],
+      "location": "Sector 10, Pune",
+      "latitude": 22.355536100219272,
+      "longitude": 73.10706513753782,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.5,
+      "activeTasks": 1,
+      "completedTasks": 0,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alia Bhatt",
+      "updatedAt": "2026-04-27T10:42:17.754Z"
+    },
+    {
+      "id": 114,
+      "name": "Varun Dhawan",
+      "phone": "+91 98765 10013",
+      "email": "varun.dhawan@sevasync.ai",
+      "role": "Shelter Support",
+      "skills": [
+        "Shelter Support",
+        "Medical",
+        "Rescue"
+      ],
+      "location": "Karelibaug, Jaipur",
+      "latitude": 22.377117863477505,
+      "longitude": 73.12980691242772,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.7,
+      "activeTasks": 1,
+      "completedTasks": 9,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Varun Dhawan",
+      "updatedAt": "2026-04-27T10:22:19.732Z"
+    },
+    {
+      "id": 115,
+      "name": "Shraddha Kapoor",
+      "phone": "+91 98765 10014",
+      "email": "shraddha.kapoor@sevasync.ai",
+      "role": "Medical",
+      "skills": [
+        "Medical",
+        "Rescue"
+      ],
+      "location": "Waghodia Road, Vadodara",
+      "latitude": 22.306585674472192,
+      "longitude": 73.12215652395028,
+      "availability": "Busy",
+      "status": "On Task",
+      "rating": 4.3,
+      "activeTasks": 1,
+      "completedTasks": 5,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Shraddha Kapoor",
+      "updatedAt": "2026-04-27T10:44:31.599Z"
+    },
+    {
+      "id": 116,
+      "name": "Sidharth Malhotra",
+      "phone": "+91 98765 10015",
+      "email": "sidharth.malhotra@sevasync.ai",
+      "role": "Rescue",
+      "skills": [
+        "Rescue",
+        "Food Distribution",
+        "Logistics"
+      ],
+      "location": "Sayajigunj, Ahmedabad",
+      "latitude": 22.37221651810931,
+      "longitude": 73.1422495445729,
+      "availability": "Available",
+      "status": "Available",
+      "rating": 4.7,
+      "activeTasks": 0,
+      "completedTasks": 12,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sidharth Malhotra",
+      "updatedAt": "2026-04-27T11:10:15.968Z"
+    },
+    {
+      "id": 117,
+      "name": "Sara Ali Khan",
+      "phone": "+91 98765 10016",
+      "email": "sara.ali khan@sevasync.ai",
+      "role": "Food Distribution",
+      "skills": [
+        "Food Distribution",
+        "Logistics"
+      ],
+      "location": "Vadodara Central, Surat",
+      "latitude": 22.331609339355737,
+      "longitude": 73.19251850471278,
+      "availability": "Available",
+      "status": "Available",
+      "rating": 4.6,
+      "activeTasks": 0,
+      "completedTasks": 12,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sara Ali Khan",
+      "updatedAt": "2026-04-27T10:17:17.719Z"
+    },
+    {
+      "id": 118,
+      "name": "Rishi Kumar",
+      "phone": "+91 98765 10017",
+      "email": "rishi.kumar@sevasync.ai",
+      "role": "Logistics",
+      "skills": [
+        "Logistics",
+        "Driving",
+        "First Aid"
+      ],
+      "location": "Ajwa Road, Mumbai",
+      "latitude": 22.368492169012764,
+      "longitude": 73.11902396016758,
+      "availability": "Available",
+      "status": "Available",
+      "rating": 4.9,
+      "activeTasks": 0,
+      "completedTasks": 11,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Rishi Kumar",
+      "updatedAt": "2026-04-27T10:47:19.739Z"
+    },
+    {
+      "id": 119,
+      "name": "Aarti Patel",
+      "phone": "+91 98765 10018",
+      "email": "aarti.patel@sevasync.ai",
+      "role": "Driving",
+      "skills": [
+        "Driving",
+        "First Aid"
+      ],
+      "location": "Gotri Road, Delhi",
+      "latitude": 22.307741817832124,
+      "longitude": 73.12259092647588,
+      "availability": "Available",
+      "status": "Available",
+      "rating": 4.4,
+      "activeTasks": 0,
+      "completedTasks": 14,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Aarti Patel",
+      "updatedAt": "2026-04-27T11:00:44.462Z"
+    },
+    {
+      "id": 120,
+      "name": "Dev Patel",
+      "phone": "+91 98765 10019",
+      "email": "dev.patel@sevasync.ai",
+      "role": "First Aid",
+      "skills": [
+        "First Aid",
+        "Shelter Support",
+        "Medical"
+      ],
+      "location": "Alkapuri, Pune",
+      "latitude": 22.32722353402975,
+      "longitude": 73.14716783807481,
+      "availability": "Available",
+      "status": "Available",
+      "rating": 4.8,
+      "activeTasks": 0,
+      "completedTasks": 14,
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Dev Patel",
+      "updatedAt": "2026-04-27T10:42:58.018Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 2000,
+      "reportId": 1,
+      "case_id": "CASE-1000",
+      "volunteerId": 101,
+      "volunteerIds": [
+        101
+      ],
+      "status": "In Progress",
+      "progress": 25,
+      "currentStep": "Volunteer Assigned",
+      "mission_stage": "Volunteer Assigned",
+      "startedAt": "2026-04-27T11:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T11:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2001,
+      "reportId": 2,
+      "case_id": "CASE-1001",
+      "volunteerId": 102,
+      "volunteerIds": [
+        102
+      ],
+      "status": "In Progress",
+      "progress": 40,
+      "currentStep": "Volunteer Confirmed",
+      "mission_stage": "Volunteer Confirmed",
+      "startedAt": "2026-04-27T10:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T10:43:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2002,
+      "reportId": 3,
+      "case_id": "CASE-1002",
+      "volunteerId": 103,
+      "volunteerIds": [
+        103
+      ],
+      "status": "In Progress",
+      "progress": 60,
+      "currentStep": "Resource Dispatched",
+      "mission_stage": "Resource Dispatched",
+      "startedAt": "2026-04-27T09:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T10:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2003,
+      "reportId": 4,
+      "case_id": "CASE-1003",
+      "volunteerId": 104,
+      "volunteerIds": [
+        104
+      ],
+      "status": "In Progress",
+      "progress": 80,
+      "currentStep": "On-site Action",
+      "mission_stage": "On-site Action",
+      "startedAt": "2026-04-27T08:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T09:43:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2004,
+      "reportId": 5,
+      "case_id": "CASE-1004",
+      "volunteerId": 105,
+      "volunteerIds": [
+        105
+      ],
+      "status": "In Progress",
+      "progress": 25,
+      "currentStep": "Volunteer Assigned",
+      "mission_stage": "Volunteer Assigned",
+      "startedAt": "2026-04-27T07:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T09:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2005,
+      "reportId": 6,
+      "case_id": "CASE-1005",
+      "volunteerId": 106,
+      "volunteerIds": [
+        106
+      ],
+      "status": "In Progress",
+      "progress": 40,
+      "currentStep": "Volunteer Confirmed",
+      "mission_stage": "Volunteer Confirmed",
+      "startedAt": "2026-04-27T06:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T08:43:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2006,
+      "reportId": 7,
+      "case_id": "CASE-1006",
+      "volunteerId": 107,
+      "volunteerIds": [
+        107
+      ],
+      "status": "In Progress",
+      "progress": 60,
+      "currentStep": "Resource Dispatched",
+      "mission_stage": "Resource Dispatched",
+      "startedAt": "2026-04-27T05:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T08:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2007,
+      "reportId": 8,
+      "case_id": "CASE-1007",
+      "volunteerId": 108,
+      "volunteerIds": [
+        108
+      ],
+      "status": "In Progress",
+      "progress": 80,
+      "currentStep": "On-site Action",
+      "mission_stage": "On-site Action",
+      "startedAt": "2026-04-27T04:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T07:43:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2008,
+      "reportId": 9,
+      "case_id": "CASE-1008",
+      "volunteerId": 109,
+      "volunteerIds": [
+        109
+      ],
+      "status": "In Progress",
+      "progress": 25,
+      "currentStep": "Volunteer Assigned",
+      "mission_stage": "Volunteer Assigned",
+      "startedAt": "2026-04-27T03:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T07:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2009,
+      "reportId": 10,
+      "case_id": "CASE-1009",
+      "volunteerId": 110,
+      "volunteerIds": [
+        110
+      ],
+      "status": "In Progress",
+      "progress": 40,
+      "currentStep": "Volunteer Confirmed",
+      "mission_stage": "Volunteer Confirmed",
+      "startedAt": "2026-04-27T02:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T06:43:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2010,
+      "reportId": 11,
+      "case_id": "CASE-1010",
+      "volunteerId": 111,
+      "volunteerIds": [
+        111
+      ],
+      "status": "In Progress",
+      "progress": 60,
+      "currentStep": "Resource Dispatched",
+      "mission_stage": "Resource Dispatched",
+      "startedAt": "2026-04-27T01:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T06:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2011,
+      "reportId": 12,
+      "case_id": "CASE-1011",
+      "volunteerId": 112,
+      "volunteerIds": [
+        112
+      ],
+      "status": "In Progress",
+      "progress": 80,
+      "currentStep": "On-site Action",
+      "mission_stage": "On-site Action",
+      "startedAt": "2026-04-27T00:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T05:43:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2012,
+      "reportId": 13,
+      "case_id": "CASE-1012",
+      "volunteerId": 113,
+      "volunteerIds": [
+        113
+      ],
+      "status": "In Progress",
+      "progress": 25,
+      "currentStep": "Volunteer Assigned",
+      "mission_stage": "Volunteer Assigned",
+      "startedAt": "2026-04-26T23:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T05:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2013,
+      "reportId": 14,
+      "case_id": "CASE-1013",
+      "volunteerId": 114,
+      "volunteerIds": [
+        114
+      ],
+      "status": "In Progress",
+      "progress": 40,
+      "currentStep": "Volunteer Confirmed",
+      "mission_stage": "Volunteer Confirmed",
+      "startedAt": "2026-04-26T22:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T04:43:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2014,
+      "reportId": 15,
+      "case_id": "CASE-1014",
+      "volunteerId": 115,
+      "volunteerIds": [
+        115
+      ],
+      "status": "In Progress",
+      "progress": 60,
+      "currentStep": "Resource Dispatched",
+      "mission_stage": "Resource Dispatched",
+      "startedAt": "2026-04-26T21:13:06.889Z",
+      "completedAt": null,
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T04:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2015,
+      "reportId": 16,
+      "case_id": "CASE-1015",
+      "volunteerId": 116,
+      "volunteerIds": [
+        116
+      ],
+      "status": "Completed",
+      "progress": 100,
+      "currentStep": "Completed",
+      "mission_stage": "Completed",
+      "startedAt": "2026-04-26T20:13:06.889Z",
+      "completedAt": "2026-04-27T11:13:06.889Z",
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T03:43:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2016,
+      "reportId": 17,
+      "case_id": "CASE-1016",
+      "volunteerId": 117,
+      "volunteerIds": [
+        117
+      ],
+      "status": "Completed",
+      "progress": 100,
+      "currentStep": "Completed",
+      "mission_stage": "Completed",
+      "startedAt": "2026-04-26T19:13:06.889Z",
+      "completedAt": "2026-04-27T11:13:06.889Z",
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T03:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2017,
+      "reportId": 18,
+      "case_id": "CASE-1017",
+      "volunteerId": 118,
+      "volunteerIds": [
+        118
+      ],
+      "status": "Completed",
+      "progress": 100,
+      "currentStep": "Completed",
+      "mission_stage": "Completed",
+      "startedAt": "2026-04-26T18:13:06.889Z",
+      "completedAt": "2026-04-27T11:13:06.889Z",
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T02:43:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2018,
+      "reportId": 19,
+      "case_id": "CASE-1018",
+      "volunteerId": 119,
+      "volunteerIds": [
+        119
+      ],
+      "status": "Completed",
+      "progress": 100,
+      "currentStep": "Completed",
+      "mission_stage": "Completed",
+      "startedAt": "2026-04-26T17:13:06.889Z",
+      "completedAt": "2026-04-27T11:13:06.889Z",
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T02:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2019,
+      "reportId": 20,
+      "case_id": "CASE-1019",
+      "volunteerId": 120,
+      "volunteerIds": [
+        120
+      ],
+      "status": "Completed",
+      "progress": 100,
+      "currentStep": "Completed",
+      "mission_stage": "Completed",
+      "startedAt": "2026-04-26T16:13:06.889Z",
+      "completedAt": "2026-04-27T11:13:06.889Z",
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T01:43:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2020,
+      "reportId": 21,
+      "case_id": "CASE-1020",
+      "volunteerId": 101,
+      "volunteerIds": [
+        101
+      ],
+      "status": "Completed",
+      "progress": 100,
+      "currentStep": "Completed",
+      "mission_stage": "Completed",
+      "startedAt": "2026-04-26T15:13:06.889Z",
+      "completedAt": "2026-04-27T11:13:06.889Z",
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T01:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2021,
+      "reportId": 22,
+      "case_id": "CASE-1021",
+      "volunteerId": 102,
+      "volunteerIds": [
+        102
+      ],
+      "status": "Completed",
+      "progress": 100,
+      "currentStep": "Completed",
+      "mission_stage": "Completed",
+      "startedAt": "2026-04-26T14:13:06.889Z",
+      "completedAt": "2026-04-27T11:13:06.889Z",
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T00:43:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2022,
+      "reportId": 23,
+      "case_id": "CASE-1022",
+      "volunteerId": 103,
+      "volunteerIds": [
+        103
+      ],
+      "status": "Completed",
+      "progress": 100,
+      "currentStep": "Completed",
+      "mission_stage": "Completed",
+      "startedAt": "2026-04-26T13:13:06.889Z",
+      "completedAt": "2026-04-27T11:13:06.889Z",
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-27T00:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2023,
+      "reportId": 24,
+      "case_id": "CASE-1023",
+      "volunteerId": 104,
+      "volunteerIds": [
+        104
+      ],
+      "status": "Completed",
+      "progress": 100,
+      "currentStep": "Completed",
+      "mission_stage": "Completed",
+      "startedAt": "2026-04-26T12:13:06.889Z",
+      "completedAt": "2026-04-27T11:13:06.889Z",
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-26T23:43:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "id": 2024,
+      "reportId": 25,
+      "case_id": "CASE-1024",
+      "volunteerId": 105,
+      "volunteerIds": [
+        105
+      ],
+      "status": "Completed",
+      "progress": 100,
+      "currentStep": "Completed",
+      "mission_stage": "Completed",
+      "startedAt": "2026-04-26T11:13:06.889Z",
+      "completedAt": "2026-04-27T11:13:06.889Z",
+      "timeline": [
+        {
+          "id": 1,
+          "timestamp": "2026-04-26T23:13:06.888Z",
+          "message": "Report Received",
+          "icon": "assignment"
+        },
+        {
+          "id": 2,
+          "timestamp": "2026-04-27T10:43:06.889Z",
+          "message": "Volunteer Assigned",
+          "icon": "person_add"
+        }
+      ]
+    },
+    {
+      "title": "Ajwa Road Flash Flood",
+      "category": "Flood Rescue Help",
+      "location": "Ajwa Road, Vadodara",
+      "description": "Water level rising rapidly. 50+ residents stranded in apartments. AI Risk: Critical.",
+      "peopleAffected": 55,
+      "id": 1777303431877,
+      "status": "In Progress",
+      "progress": 0,
+      "startedAt": "2026-04-27T15:23:51.877Z"
+    },
+    {
+      "title": "Gotri Medical Emergency",
+      "category": "Medical Emergency",
+      "location": "Gotri, Vadodara",
+      "description": "Multiple casualty incident reported near hospital zone. Emergency trauma care needed.",
+      "peopleAffected": 25,
+      "id": 1777303431937,
+      "status": "In Progress",
+      "progress": 0,
+      "startedAt": "2026-04-27T15:23:51.937Z"
+    },
+    {
+      "title": "Ajwa Road Flash Flood",
+      "category": "Flood Rescue Help",
+      "location": "Ajwa Road, Vadodara",
+      "description": "Water level rising rapidly. 50+ residents stranded in apartments. AI Risk: Critical.",
+      "peopleAffected": 55,
+      "id": 1777305966963,
+      "status": "In Progress",
+      "progress": 0,
+      "startedAt": "2026-04-27T16:06:06.963Z"
+    },
+    {
+      "title": "Gotri Medical Emergency",
+      "category": "Medical Emergency",
+      "location": "Gotri, Vadodara",
+      "description": "Multiple casualty incident reported near hospital zone. Emergency trauma care needed.",
+      "peopleAffected": 25,
+      "id": 1777305967012,
+      "status": "In Progress",
+      "progress": 0,
+      "startedAt": "2026-04-27T16:06:07.012Z"
+    }
+  ],
+  "resources": [
+    {
+      "id": 1,
+      "name": "Food Packets",
+      "category": "Food",
+      "totalQuantity": 1000,
+      "availableQuantity": 750,
+      "usedQuantity": 250,
+      "location": "Vadodara HQ",
+      "lowStockThreshold": 200
+    },
+    {
+      "id": 2,
+      "name": "Water Bottles",
+      "category": "Water",
+      "totalQuantity": 3000,
+      "availableQuantity": 2200,
+      "usedQuantity": 800,
+      "location": "Vadodara HQ",
+      "lowStockThreshold": 500
+    },
+    {
+      "id": 3,
+      "name": "First Aid Kits",
+      "category": "Medical",
+      "totalQuantity": 500,
+      "availableQuantity": 350,
+      "usedQuantity": 150,
+      "location": "Gotri Hub",
+      "lowStockThreshold": 100
+    },
+    {
+      "id": 4,
+      "name": "Blankets",
+      "category": "Shelter",
+      "totalQuantity": 300,
+      "availableQuantity": 150,
+      "usedQuantity": 150,
+      "location": "Sayajigunj Base",
+      "lowStockThreshold": 100
+    },
+    {
+      "id": 5,
+      "name": "Oxygen Cylinders",
+      "category": "Medical",
+      "totalQuantity": 100,
+      "availableQuantity": 12,
+      "usedQuantity": 88,
+      "location": "Gotri Hub",
+      "lowStockThreshold": 50
+    }
+  ],
+  "bloodInventory": [
+    {
+      "id": 1,
+      "bloodGroup": "A+",
+      "availableUnits": 45,
+      "location": "Vadodara Civil Hospital",
+      "donorCount": 120,
+      "emergencyContact": "+91 265 2410000"
+    },
+    {
+      "id": 2,
+      "bloodGroup": "A-",
+      "availableUnits": 9,
+      "location": "Surat Trauma Center",
+      "donorCount": 45,
+      "emergencyContact": "+91 261 2410000"
+    },
+    {
+      "id": 3,
+      "bloodGroup": "B+",
+      "availableUnits": 30,
+      "location": "Ahmedabad General",
+      "donorCount": 210,
+      "emergencyContact": "+91 79 2410000"
+    },
+    {
+      "id": 4,
+      "bloodGroup": "O-",
+      "availableUnits": 4,
+      "location": "Mumbai Central",
+      "donorCount": 38,
+      "emergencyContact": "+91 22 2410000"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "type": "Critical",
+      "message": "Operational intelligence update #1: Tactical event recorded in Sector 1.",
+      "priority": "High",
+      "timestamp": "2026-04-27T11:13:06.889Z",
+      "read": false
+    },
+    {
+      "id": 2,
+      "type": "System",
+      "message": "Operational intelligence update #2: Tactical event recorded in Sector 2.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T11:03:06.889Z",
+      "read": false
+    },
+    {
+      "id": 3,
+      "type": "System",
+      "message": "Operational intelligence update #3: Tactical event recorded in Sector 3.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T10:53:06.889Z",
+      "read": false
+    },
+    {
+      "id": 4,
+      "type": "System",
+      "message": "Operational intelligence update #4: Tactical event recorded in Sector 4.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T10:43:06.889Z",
+      "read": false
+    },
+    {
+      "id": 5,
+      "type": "Critical",
+      "message": "Operational intelligence update #5: Tactical event recorded in Sector 5.",
+      "priority": "High",
+      "timestamp": "2026-04-27T10:33:06.889Z",
+      "read": false
+    },
+    {
+      "id": 6,
+      "type": "System",
+      "message": "Operational intelligence update #6: Tactical event recorded in Sector 1.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T10:23:06.889Z",
+      "read": false
+    },
+    {
+      "id": 7,
+      "type": "System",
+      "message": "Operational intelligence update #7: Tactical event recorded in Sector 2.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T10:13:06.889Z",
+      "read": true
+    },
+    {
+      "id": 8,
+      "type": "System",
+      "message": "Operational intelligence update #8: Tactical event recorded in Sector 3.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T10:03:06.889Z",
+      "read": true
+    },
+    {
+      "id": 9,
+      "type": "Critical",
+      "message": "Operational intelligence update #9: Tactical event recorded in Sector 4.",
+      "priority": "High",
+      "timestamp": "2026-04-27T09:53:06.889Z",
+      "read": true
+    },
+    {
+      "id": 10,
+      "type": "System",
+      "message": "Operational intelligence update #10: Tactical event recorded in Sector 5.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T09:43:06.890Z",
+      "read": true
+    },
+    {
+      "id": 11,
+      "type": "System",
+      "message": "Operational intelligence update #11: Tactical event recorded in Sector 1.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T09:33:06.890Z",
+      "read": true
+    },
+    {
+      "id": 12,
+      "type": "System",
+      "message": "Operational intelligence update #12: Tactical event recorded in Sector 2.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T09:23:06.890Z",
+      "read": true
+    },
+    {
+      "id": 13,
+      "type": "Critical",
+      "message": "Operational intelligence update #13: Tactical event recorded in Sector 3.",
+      "priority": "High",
+      "timestamp": "2026-04-27T09:13:06.890Z",
+      "read": true
+    },
+    {
+      "id": 14,
+      "type": "System",
+      "message": "Operational intelligence update #14: Tactical event recorded in Sector 4.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T09:03:06.890Z",
+      "read": true
+    },
+    {
+      "id": 15,
+      "type": "System",
+      "message": "Operational intelligence update #15: Tactical event recorded in Sector 5.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T08:53:06.890Z",
+      "read": true
+    },
+    {
+      "id": 16,
+      "type": "System",
+      "message": "Operational intelligence update #16: Tactical event recorded in Sector 1.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T08:43:06.890Z",
+      "read": true
+    },
+    {
+      "id": 17,
+      "type": "Critical",
+      "message": "Operational intelligence update #17: Tactical event recorded in Sector 2.",
+      "priority": "High",
+      "timestamp": "2026-04-27T08:33:06.890Z",
+      "read": true
+    },
+    {
+      "id": 18,
+      "type": "System",
+      "message": "Operational intelligence update #18: Tactical event recorded in Sector 3.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T08:23:06.890Z",
+      "read": true
+    },
+    {
+      "id": 19,
+      "type": "System",
+      "message": "Operational intelligence update #19: Tactical event recorded in Sector 4.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T08:13:06.890Z",
+      "read": true
+    },
+    {
+      "id": 20,
+      "type": "System",
+      "message": "Operational intelligence update #20: Tactical event recorded in Sector 5.",
+      "priority": "Normal",
+      "timestamp": "2026-04-27T08:03:06.890Z",
+      "read": true
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": 1,
+      "action": "BOOT",
+      "message": "Tactical Data Layer Synchronized.",
+      "timestamp": "2026-04-27T10:13:06.890Z",
+      "user": "SYSTEM"
+    },
+    {
+      "id": 2,
+      "action": "REPORT_CREATED",
+      "message": "Critical medical emergency reported in Gotri.",
+      "timestamp": "2026-04-27T10:43:06.890Z",
+      "user": "SYSTEM"
+    }
+  ],
+  "meta": {
+    "crisisMode": false
+  }
+}

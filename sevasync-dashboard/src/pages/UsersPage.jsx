@@ -22,7 +22,7 @@ const UsersPage = ({ volunteers = [], setVolunteers, setNotifications }) => {
   const [viewMode, setViewMode] = useState('detail'); // 'detail' or 'compact'
   const [currentPage, setCurrentPage] = useState(1);
   const [removedUsers, setRemovedUsers] = useState(() => {
-    const saved = localStorage.getItem('deactivated_users');
+    const saved = sessionStorage.getItem('demo_deactivated_users');
     if (saved) return JSON.parse(saved);
     return [];
   });
@@ -52,18 +52,11 @@ const UsersPage = ({ volunteers = [], setVolunteers, setNotifications }) => {
   });
 
   useEffect(() => {
-    localStorage.setItem('deactivated_users', JSON.stringify(removedUsers));
+    sessionStorage.setItem('demo_deactivated_users', JSON.stringify(removedUsers));
   }, [removedUsers]);
 
 
   const personnel = useMemo(() => {
-    const baseCore = [
-      { id: 'core-1', name: 'Darshan Panchal', role: 'Mission Commander', status: 'Online', email: 'darshan@sevasync.ai', access: 'Full System', lastActive: 'Now' },
-      { id: 'core-2', name: 'Devanshi', role: 'Logistics Officer', status: 'In Mission', email: 'devanshi@sevasync.ai', access: 'Inventory/NGOs', lastActive: '12m ago' },
-      { id: 'core-3', name: 'Rahul Sharma', role: 'Field Lead', status: 'Offline', email: 'rahul@sevasync.ai', access: 'Cases Only', lastActive: '2h ago' },
-      { id: 'core-4', name: 'Priya Singh', role: 'Medical Coordinator', status: 'Online', email: 'priya@sevasync.ai', access: 'Blood Bank/Cases', lastActive: '5m ago' },
-    ];
-
     const mappedVolunteers = volunteers.map((v, idx) => ({
       id: v.id || `vol-${idx}`,
       name: v.name,
@@ -75,7 +68,7 @@ const UsersPage = ({ volunteers = [], setVolunteers, setNotifications }) => {
     }));
 
     const deactivatedNames = new Set(removedUsers.map(u => u.name));
-    return [...baseCore, ...mappedVolunteers].filter(p => !deactivatedNames.has(p.name));
+    return mappedVolunteers.filter(p => !deactivatedNames.has(p.name));
   }, [volunteers, removedUsers]);
 
   const [permissions, setPermissions] = useState([
@@ -87,28 +80,18 @@ const UsersPage = ({ volunteers = [], setVolunteers, setNotifications }) => {
 
   const [logs, setLogs] = useState(() => {
     try {
-      const saved = localStorage.getItem('sevasync_audit_logs');
-      return saved ? JSON.parse(saved) : [
-        { user: 'Darshan', action: 'Accessed Security Protocols', time: '2m ago' },
-        { user: 'Devanshi', action: 'Updated Resource Stock', time: '14m ago' },
-        { user: 'System', action: 'New Agent Authorized', time: '1h ago' },
-        { user: 'Darshan', action: 'Triggered Crisis Mode', time: '3h ago' },
-      ];
+      const saved = sessionStorage.getItem('demo_audit_logs');
+      return saved ? JSON.parse(saved) : [];
     } catch (e) {
-      return [
-        { user: 'Darshan', action: 'Accessed Security Protocols', time: '2m ago' },
-        { user: 'Devanshi', action: 'Updated Resource Stock', time: '14m ago' },
-        { user: 'System', action: 'New Agent Authorized', time: '1h ago' },
-        { user: 'Darshan', action: 'Triggered Crisis Mode', time: '3h ago' },
-      ];
+      return [];
     }
   });
 
   const addLog = (action) => {
-    const activeUser = currentUser?.name?.split(' ')[0] || 'Darshan';
+    const activeUser = currentUser?.name?.split(' ')[0] || 'System';
     setLogs(prev => {
       const updated = [{ user: activeUser, action, time: 'Just Now' }, ...prev].slice(0, 15);
-      localStorage.setItem('sevasync_audit_logs', JSON.stringify(updated));
+      sessionStorage.setItem('demo_audit_logs', JSON.stringify(updated));
       return updated;
     });
   };
@@ -144,11 +127,11 @@ const UsersPage = ({ volunteers = [], setVolunteers, setNotifications }) => {
       addLog(`Recruited naya agent: ${newAgentForm.name}`);
       if (setNotifications) {
         setNotifications(prev => [
-          createNotification({ type: 'SUCCESS', category: 'Personnel', title: 'New Agent Recruited', message: `${newAgentForm.name} is now authorized as a ${newAgentForm.role} in ${newAgentForm.city}.`, iconName: 'UserCheck', color: 'text-emerald-500', bg: 'bg-emerald-50' }),
+          createNotification({ type: 'INFO', category: 'Personnel', title: 'Demo Agent Added', message: `${newAgentForm.name} was added to this local demo roster only.`, iconName: 'UserCheck', color: 'text-blue-500', bg: 'bg-blue-50' }),
           ...prev
         ]);
       }
-      alert(`AGENT AUTHORIZED: ${newAgentForm.name} successfully deployed to active roster.`);
+      alert(`DEMO ONLY: ${newAgentForm.name} was added to this browser's sample roster.`);
       setNewAgentForm({
         name: '',
         role: 'Field Agent',
@@ -445,7 +428,7 @@ const UsersPage = ({ volunteers = [], setVolunteers, setNotifications }) => {
             </div>
             <h1 className="text-[48px] font-black tracking-tighter uppercase leading-none font-outfit">Staff & Agents</h1>
             <p className="text-slate-400 text-[16px] mt-4 max-w-xl font-medium">
-               Authorized personnel directory and access control center. Manage mission-critical permissions and monitor agent activity.
+               Sample personnel directory and access-control view. Demo actions affect only local sample state; no real accounts or permissions are connected.
             </p>
           </div>
           <button 
@@ -470,7 +453,7 @@ const UsersPage = ({ volunteers = [], setVolunteers, setNotifications }) => {
               : 'border-transparent text-slate-400 hover:text-slate-600 font-bold'
           }`}
         >
-          Active Staff ({filteredPersonnel.length})
+          Sample Personnel ({filteredPersonnel.length})
         </button>
         <button
           onClick={() => {
@@ -714,7 +697,7 @@ const UsersPage = ({ volunteers = [], setVolunteers, setNotifications }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
              {filteredWebUsers.length === 0 ? (
                 <div className="col-span-full py-16 text-center text-slate-400 font-bold uppercase tracking-wider">
-                   No registered web accounts found matching your query.
+                   Account details are hidden in this public demo.
                 </div>
              ) : (
                 filteredWebUsers.map((u, i) => (
@@ -1193,7 +1176,7 @@ const UsersPage = ({ volunteers = [], setVolunteers, setNotifications }) => {
                   onClick={() => {
                     if (window.confirm("Are you sure you want to clear the audit history?")) {
                       setLogs([]);
-                      localStorage.setItem('sevasync_audit_logs', JSON.stringify([]));
+                      sessionStorage.setItem('demo_audit_logs', JSON.stringify([]));
                     }
                   }}
                   className="px-6 py-4 bg-rose-900/30 hover:bg-rose-900 border border-rose-800 text-rose-300 hover:text-white rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all active:scale-95 flex-1"

@@ -55,12 +55,16 @@ const ResourceCard = memo(({ resource, onSend, onRestock }) => {
              <span className="text-[12px] font-bold uppercase tracking-widest">{resource.location} Tactical Hub</span>
           </div>
           
-          <div className="mt-4 flex items-start gap-2 bg-gradient-to-r from-blue-50 to-transparent p-3 rounded-xl border-l-2 border-blue-400">
-             <Zap size={14} className="text-blue-500 mt-0.5 shrink-0" />
+          <div className="mt-4 flex items-start gap-2 bg-[#F8FAFC] p-3 rounded-xl border border-[#E2E8F0]">
+             <Info size={14} className="text-[#0F766E] mt-0.5 shrink-0" />
              <div>
-                <span className="text-[9px] font-black text-blue-600 uppercase tracking-[0.2em] block mb-0.5">AI Forecast</span>
-                <span className="text-[11px] font-bold text-slate-600 leading-tight">
-                  {isCritical ? 'CRITICAL SHORTAGE. 98% CHANCE OF DEPLETION IN 2H.' : isLow ? 'HIGH DEMAND EXPECTED FROM NEARBY SECTORS.' : 'STOCK SUFFICIENT FOR PROJECTED 48H DEMAND.'}
+                <span className="text-[10px] font-semibold text-[#0F766E] uppercase tracking-wider block mb-0.5">Stock Threshold Status</span>
+                <span className="text-xs text-[#64748B] leading-tight">
+                  {isCritical
+                    ? 'Below 20-unit critical threshold. Restock recommended.'
+                    : isLow
+                    ? 'Below 100-unit buffer threshold.'
+                    : 'Available stock meets standard threshold (100+ units).'}
                 </span>
              </div>
           </div>
@@ -128,7 +132,7 @@ const ResourcesPage = ({ resources, setResources, supplyOrders, setSupplyOrders,
         if (!order) return prev;
 
         const updated = prev.map(o => o.id === orderId ? { ...o, status: 'Transit', time: 'Just Now' } : o);
-        localStorage.setItem('supplyOrders', JSON.stringify(updated));
+        sessionStorage.setItem('demo_supplyOrders', JSON.stringify(updated));
 
         // Deduct from resources
         // Example item format: "22x Food, 7x Medical"
@@ -164,7 +168,7 @@ const ResourcesPage = ({ resources, setResources, supplyOrders, setSupplyOrders,
     if (setSupplyOrders) {
       setSupplyOrders(prev => {
         const updated = prev.map(o => o.id === orderId ? { ...o, status: 'Delivered', time: 'Just Now' } : o);
-        localStorage.setItem('supplyOrders', JSON.stringify(updated));
+        sessionStorage.setItem('demo_supplyOrders', JSON.stringify(updated));
         return updated;
       });
       showNotification("ORDER DELIVERED", "Inventory node received deployment packages.");
@@ -264,20 +268,18 @@ const ResourcesPage = ({ resources, setResources, supplyOrders, setSupplyOrders,
          
          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
             <div className="flex items-start gap-6">
-               <div className="w-20 h-20 rounded-[28px] bg-slate-900 flex items-center justify-center text-white shadow-2xl shadow-slate-900/20 relative">
-                  <div className="absolute inset-0 rounded-[28px] bg-blue-400 animate-pulse opacity-20" />
-                  <Boxes size={36} className="relative z-10" />
+               <div className="w-16 h-16 rounded-2xl bg-[#0F766E] flex items-center justify-center text-white shadow-sm">
+                  <Boxes size={30} />
                </div>
                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                     <h1 className="text-[42px] font-black tracking-tighter text-slate-900 leading-none">Resource Command</h1>
-                     <div className="flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-600 rounded-full border border-blue-100 text-[10px] font-black tracking-widest uppercase">
-                        <Zap size={12} fill="currentColor" />
-                        Smart Logistics Active
-                     </div>
+                  <div className="flex items-center gap-3 mb-1">
+                     <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">Resource Inventory</h1>
+                     <span className="px-3 py-1 bg-[#CCFBF1] text-[#0F766E] rounded-full text-xs font-semibold">
+                        Live Stock
+                     </span>
                   </div>
-                  <p className="text-slate-500 text-lg font-medium max-w-2xl">
-                     Real-time inventory management, predictive supply allocation, and cross-sector resource synchronization.
+                  <p className="text-[#64748B] text-sm max-w-2xl">
+                     Track available supplies by city and category, dispatch units, and restock low-inventory batches.
                   </p>
                </div>
             </div>
@@ -659,7 +661,7 @@ const ResourcesPage = ({ resources, setResources, supplyOrders, setSupplyOrders,
                   try {
                      const res = await resourceService.create(data);
                      setResources(prev => [...prev, res.data]);
-                     showNotification("SUPPLY AUTHORIZED", "New resource entry has been synchronized globally.");
+                     showNotification("DEMO RESOURCE ADDED", "The sample resource was added locally; no production inventory was changed.", "info");
                      setIsAddModalOpen(false);
                   } catch (err) {
                      showNotification("ENTRY FAILED", "Unable to synchronize new resource with command center.", "error");

@@ -3,24 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Zap, ShieldAlert, Activity, Globe, Database, Cpu, 
-  ArrowRight, ChevronRight, CheckCircle2, Play
+  ArrowRight, ChevronRight, CheckCircle2
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
 
 const LandingPage = () => {
   const navigate = useNavigate();
-  const { loginAsGuest, user } = useAuth();
 
-  React.useEffect(() => {
-    if (user && user.role === 'admin') {
-      navigate('/dashboard');
-    }
-  }, [user, navigate]);
-
-  const handleDemo = () => {
-    if (!user) {
-      loginAsGuest();
-    }
+  const handleDashboardAccess = () => {
     navigate('/dashboard');
   };
 
@@ -32,28 +21,28 @@ const LandingPage = () => {
 
   const [logs, setLogs] = React.useState([
     { id: 1, time: '19:20:01', tag: 'SYSTEM', text: 'SevaSync Command Core Initialized.', color: 'text-blue-400' },
-    { id: 2, time: '19:20:03', tag: 'GEMINI AI', text: 'Disaster response models loaded. Awaiting community feeds...', color: 'text-purple-400' },
-    { id: 3, time: '19:20:05', tag: 'NETWORK', text: 'Listening on channels SMS/Web/Call/SOS.', color: 'text-slate-400' }
+    { id: 2, time: '19:20:03', tag: 'DEMO RULES', text: 'Sample response scenarios loaded. No live community feed is connected.', color: 'text-purple-400' },
+    { id: 3, time: '19:20:05', tag: 'DEMO', text: 'Exploring simulated SMS/Web/Call/SOS scenarios.', color: 'text-slate-400' }
   ]);
 
   const [activeStep, setActiveStep] = React.useState(0);
 
   const logTemplates = [
     { tag: 'SOS INGEST', text: 'SOS: "Flood water entering house in Sector 4. Family trapped on roof."', color: 'text-yellow-400' },
-    { tag: 'GEMINI AI', text: 'Analyzed SOS: Priority CRITICAL. Needs: Water Rescue. Geolocation matched Sector 4.', color: 'text-purple-400' },
-    { tag: 'ROUTING', text: 'Searching nearest active Responders. Dispatched Volunteer "Aarav Patel" (Distance: 1.2km).', color: 'text-blue-400' },
-    { tag: 'INVENTORY', text: 'Blood Bank: Command 2 has surplus O-. Routed 2 units to Sector 4 field hospital.', color: 'text-red-400' },
-    { tag: 'VOLUNTEER', text: 'Volunteer Aarav Patel status: Transit -> Arrived at Sector 4.', color: 'text-green-400' },
-    { tag: 'SUCCESS', text: 'Incident #491 resolved. Family evacuated safely. Incident logged.', color: 'text-emerald-400' },
+    { tag: 'DEMO RULES', text: 'Sample urgency estimate: CRITICAL. Suggested need: Water Rescue. (Illustrative only.)', color: 'text-purple-400' },
+    { tag: 'ROUTING PREVIEW', text: 'Showing a sample nearby responder match. No volunteer was contacted.', color: 'text-blue-400' },
+    { tag: 'INVENTORY PREVIEW', text: 'Sample O- inventory is shown for the Sector 4 scenario. No units were routed.', color: 'text-red-400' },
+    { tag: 'DEMO VOLUNTEER', text: 'Sample volunteer status preview: Transit -> Arrived at Sector 4.', color: 'text-green-400' },
+    { tag: 'DEMO RESULT', text: 'Sample scenario resolved. No real incident was created or changed.', color: 'text-emerald-400' },
     { tag: 'SOS INGEST', text: 'SOS: "Need urgent O-negative blood for surgery at Civil Hospital."', color: 'text-yellow-400' },
-    { tag: 'GEMINI AI', text: 'Analyzed SOS: Priority HIGH. Needs: Blood Supply. Geolocation matched Ward A.', color: 'text-purple-400' },
-    { tag: 'ROUTING', text: 'Alerted 3 matching nearby blood donors with type O-negative.', color: 'text-blue-400' },
-    { tag: 'VOLUNTEER', text: 'Donor "Priya Sharma" accepted request. Dispatched transit coordinator.', color: 'text-green-400' },
-    { tag: 'SUCCESS', text: 'Blood delivery completed at Civil Hospital. Incident marked resolved.', color: 'text-emerald-400' },
+    { tag: 'DEMO RULES', text: 'Sample urgency estimate: HIGH. Suggested need: Blood Supply. (Illustrative only.)', color: 'text-purple-400' },
+    { tag: 'ROUTING PREVIEW', text: 'Sample match list shows nearby O-negative donor profiles; no one was contacted.', color: 'text-blue-400' },
+    { tag: 'DEMO VOLUNTEER', text: 'Example donor accepts a simulated request; no dispatch is made.', color: 'text-green-400' },
+    { tag: 'DEMO RESULT', text: 'The blood response example is marked complete in the demo narrative only.', color: 'text-emerald-400' },
     { tag: 'SOS INGEST', text: 'SOS: "Road blockages at High Street, medical supply van stuck."', color: 'text-yellow-400' },
-    { tag: 'GEMINI AI', text: 'Analyzed SOS: Priority HIGH. Action: Clear path or dispatch drone route.', color: 'text-purple-400' },
-    { tag: 'ROUTING', text: 'Rerouting initialized. Dispatched Volunteer Team Bravo with heavy equipment.', color: 'text-blue-400' },
-    { tag: 'SUCCESS', text: 'Debris cleared. Supply van routed safely. Incident resolved.', color: 'text-emerald-400' }
+    { tag: 'DEMO RULES', text: 'Sample urgency estimate: HIGH. Suggested action: inspect route options.', color: 'text-purple-400' },
+    { tag: 'ROUTING PREVIEW', text: 'A sample route option is displayed; no volunteer or vehicle is dispatched.', color: 'text-blue-400' },
+    { tag: 'DEMO RESULT', text: 'The route example is marked complete in the sample scenario only.', color: 'text-emerald-400' }
   ];
 
   const mapAlerts = [
@@ -125,15 +114,10 @@ const LandingPage = () => {
             <a href="#tech" className="hover:text-white transition-colors">Tech Stack</a>
           </div>
           <div className="flex items-center gap-4">
-            <button onClick={() => navigate('/login')} className="text-sm font-bold text-slate-300 hover:text-white transition-colors">
-              Log in
-            </button>
-            <button onClick={() => navigate('/signup')} className="text-sm font-bold text-slate-300 hover:text-white transition-colors">
-              Sign up
-            </button>
+            <span className="hidden text-sm font-bold text-slate-300 sm:inline">Public Demo</span>
             <div className="w-px h-4 bg-white/20 hidden md:block" />
-            <button onClick={handleDemo} className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)] flex items-center gap-2">
-              Try Demo <ArrowRight size={16} />
+            <button onClick={handleDashboardAccess} className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)] flex items-center gap-2">
+              Explore Demo <ArrowRight size={16} />
             </button>
           </div>
         </div>
@@ -149,7 +133,7 @@ const LandingPage = () => {
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-blue-400 mb-8"
           >
-            <Zap size={16} /> Empowering Crisis Response with Google Gemini AI
+            <Zap size={16} /> Public demo · bundled sample data
           </motion.div>
           
           <motion.h1 
@@ -158,8 +142,8 @@ const LandingPage = () => {
             transition={{ delay: 0.1 }}
             className="text-5xl lg:text-7xl font-black tracking-tighter mb-8 leading-tight font-outfit"
           >
-            SevaSync AI helps <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Rescue Teams</span><br />
-            to Optimize Operations using <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">GenAI</span>.
+            SevaSync AI helps teams coordinate <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">community response</span><br />
+            with a clearer view of <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">needs and resources</span>.
           </motion.h1>
 
           <motion.p 
@@ -168,7 +152,7 @@ const LandingPage = () => {
             transition={{ delay: 0.2 }}
             className="text-lg lg:text-xl text-slate-400 max-w-3xl mx-auto mb-12"
           >
-            A real-time command center that uses predictive intelligence to automatically route blood, dispatch volunteers, and analyze crisis reports faster than humanly possible.
+            Explore a sample community response dashboard for reports, volunteers, resources, and illustrative AI-assisted planning. No live organization data is connected.
           </motion.p>
 
           <motion.div 
@@ -177,10 +161,10 @@ const LandingPage = () => {
             transition={{ delay: 0.3 }}
             className="flex flex-col sm:flex-row justify-center items-center gap-4"
           >
-            <button onClick={handleDemo} className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-full text-lg font-bold transition-all shadow-[0_0_30px_rgba(37,99,235,0.5)] flex items-center justify-center gap-2 group">
-              Start Interactive Demo <Play size={20} className="group-hover:scale-110 transition-transform" />
+            <button onClick={handleDashboardAccess} className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-full text-lg font-bold transition-all shadow-[0_0_30px_rgba(37,99,235,0.5)] flex items-center justify-center gap-2 group">
+              Explore Demo <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
             </button>
-            <a href="https://github.com/Darshan7075/sevasync-ai" target="_blank" rel="noreferrer" className="w-full sm:w-auto bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-4 rounded-full text-lg font-bold transition-all flex items-center justify-center gap-2">
+            <a href="https://github.com/Devanshi1211/sevasync-ai" target="_blank" rel="noreferrer" className="w-full sm:w-auto bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-4 rounded-full text-lg font-bold transition-all flex items-center justify-center gap-2">
               View on GitHub
             </a>
           </motion.div>
@@ -226,7 +210,7 @@ const LandingPage = () => {
                       <div className="flex justify-between items-center z-10">
                          <div className="flex items-center gap-2">
                             <div className="w-2.5 h-2.5 rounded-full bg-blue-500 animate-ping" />
-                            <span className="text-[11px] font-bold text-slate-300 uppercase tracking-widest font-mono">LIVE TACTICAL TELEMETRY</span>
+                            <span className="text-[11px] font-bold text-slate-300 uppercase tracking-widest font-mono">SAMPLE DEMO TELEMETRY</span>
                          </div>
                          <span className="text-[9px] font-mono text-slate-500 font-semibold bg-white/5 px-2 py-0.5 rounded-full">GRID: VADODARA-SEC4</span>
                       </div>
@@ -298,12 +282,12 @@ const LandingPage = () => {
                       <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/70 to-transparent pointer-events-none" />
                    </div>
 
-                   {/* Gemini AI Live Scrollable Terminal */}
+                   {/* Public demo activity terminal */}
                    <div className="flex-1 bg-slate-950 rounded-2xl border border-white/10 p-4 flex flex-col font-mono text-[9px] lg:text-[10px] min-h-[160px] lg:min-h-0 select-none shadow-inner group hover:border-purple-500/30 transition-all duration-300 relative overflow-hidden">
                       <div className="flex justify-between items-center border-b border-white/10 pb-2 mb-3">
                          <div className="flex items-center gap-1.5">
                             <div className="w-2.5 h-2.5 bg-purple-500/20 text-purple-400 rounded flex items-center justify-center font-bold text-[8px]">★</div>
-                            <span className="font-bold text-slate-300 tracking-wide uppercase">GEMINI AUTO-COMMAND LOGS</span>
+                            <span className="font-bold text-slate-300 tracking-wide uppercase">SAMPLE DEMO ACTIVITY</span>
                          </div>
                          <div className="flex gap-1">
                             <div className="w-1.5 h-1.5 rounded-full bg-slate-700" />
@@ -337,7 +321,7 @@ const LandingPage = () => {
              <h2 className="text-sm font-bold text-red-400 uppercase tracking-widest mb-2">The Problem</h2>
              <h3 className="text-4xl font-black mb-6 leading-tight font-outfit">During a crisis, <br/>every second counts.</h3>
              <p className="text-slate-400 text-lg mb-8 leading-relaxed">
-               Traditional disaster response relies on manual data entry, phone calls, and spreadsheets. Critical resources like blood and rescue volunteers are often misallocated due to lack of real-time intelligence and slow decision-making.
+               During crises, manual coordination can slow the delivery of support and make it harder to match needs with available resources.
              </p>
              <div className="space-y-4">
                {['Delayed emergency response times', 'Wasted or misplaced medical resources', 'Lack of coordination between NGOs'].map((item, i) => (
@@ -350,11 +334,11 @@ const LandingPage = () => {
           <div className="bg-[#0F172A] p-10 rounded-[32px] border border-white/10 hover:border-blue-500/30 hover:shadow-[0_0_50px_rgba(59,130,246,0.15)] shadow-2xl relative overflow-hidden transition-all duration-300">
              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-[80px]" />
              <h2 className="text-sm font-bold text-blue-400 uppercase tracking-widest mb-2 relative z-10">The Solution: SevaSync AI</h2>
-             <h3 className="text-3xl font-black mb-6 leading-tight font-outfit relative z-10">Autonomous intelligence for faster rescues.</h3>
+             <h3 className="text-3xl font-black mb-6 leading-tight font-outfit relative z-10">A clearer view of community response.</h3>
              <p className="text-slate-400 text-lg mb-8 leading-relaxed relative z-10">
-               SevaSync analyzes incoming SOS reports using Google's Gemini AI, automatically determining urgency, matching the right volunteers based on skills and location, and predictive routing for critical blood inventory.
+               The SevaSync concept demonstrates report triage, volunteer matching, and resource planning. This public demo uses sample data and local rule-based estimates only; it does not contact responders or dispatch supplies.
              </p>
-             <button onClick={handleDemo} className="bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-full text-sm font-bold transition-all border border-white/20 relative z-10">
+             <button onClick={handleDashboardAccess} className="bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-full text-sm font-bold transition-all border border-white/20 relative z-10">
                Experience the Solution
              </button>
           </div>
@@ -365,15 +349,15 @@ const LandingPage = () => {
       <div className="py-24 px-6 relative" id="how-it-works">
         <div className="max-w-7xl mx-auto text-center mb-16">
           <h2 className="text-sm font-bold text-cyan-400 uppercase tracking-widest mb-2">Our Killer Feature</h2>
-          <h3 className="text-4xl lg:text-5xl font-black font-outfit mb-6">AI Predictive Urgency Detection</h3>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">We use Google's Gemini AI to read unstructured SOS texts from the community, instantly converting chaos into actionable priority data.</p>
+          <h3 className="text-4xl lg:text-5xl font-black font-outfit mb-6">Illustrative Urgency Insights</h3>
+          <p className="text-slate-400 text-lg max-w-2xl mx-auto">Explore sample report triage and coordination workflows. Demo estimates are rule-based examples, not live model predictions or emergency guidance.</p>
         </div>
 
         <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
           {[
-            { step: '01', title: 'Data Ingestion', desc: 'Raw SOS reports are received from the community via SMS, Web, or App.' },
-            { step: '02', title: 'Gemini AI Analysis', desc: 'The model analyzes context, scale, and keywords to determine real-time threat levels.' },
-            { step: '03', title: 'Auto-Dispatch', desc: 'High-priority tasks are automatically assigned to the nearest capable volunteer.' }
+            { step: '01', title: 'Sample Report', desc: 'Explore a bundled example report; no community feed is connected.' },
+            { step: '02', title: 'Demo Estimate', desc: 'Local rules illustrate how issue type and affected population can inform triage.' },
+            { step: '03', title: 'Routing Preview', desc: 'Review a sample assignment suggestion; no volunteer or resource is contacted.' }
           ].map((item, i) => (
             <div key={i} className="bg-white/5 p-8 rounded-3xl border border-white/10 relative overflow-hidden group hover:border-cyan-500/30 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] transition-all duration-300">
               <div className="text-6xl font-black text-white/5 absolute -top-4 -right-4 transition-transform group-hover:scale-110">{item.step}</div>
@@ -400,15 +384,15 @@ const LandingPage = () => {
           <div className="text-center mb-16">
              <h2 className="text-sm font-bold text-teal-400 uppercase tracking-widest mb-2">Architecture</h2>
              <h3 className="text-4xl lg:text-5xl font-black font-outfit mb-6 text-white">Built with Modern Tech</h3>
-             <p className="text-slate-400 text-lg max-w-2xl mx-auto">A robust, scalable, and real-time architecture designed specifically for high-stress disaster response environments.</p>
+             <p className="text-slate-400 text-lg max-w-2xl mx-auto">A product concept for coordinated community response. This public site is an isolated, local-data demonstration.</p>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
              {[
                { name: 'React 18', desc: 'Frontend UI', icon: Globe, color: 'text-blue-400', bg: 'from-blue-500/10 to-transparent', border: 'border-blue-500/20', glow: 'hover:shadow-[0_0_30px_rgba(56,189,248,0.15)] hover:border-blue-400/40' },
                { name: 'Tailwind CSS', desc: 'Styling', icon: Zap, color: 'text-teal-400', bg: 'from-teal-500/10 to-transparent', border: 'border-teal-500/20', glow: 'hover:shadow-[0_0_30px_rgba(45,212,191,0.15)] hover:border-teal-400/40' },
-               { name: 'Python Flask', desc: 'Backend API', icon: Database, color: 'text-yellow-400', bg: 'from-yellow-500/10 to-transparent', border: 'border-yellow-500/20', glow: 'hover:shadow-[0_0_30px_rgba(250,204,21,0.15)] hover:border-yellow-400/40' },
-               { name: 'Gemini AI', desc: 'Intelligence', icon: Cpu, color: 'text-purple-400', bg: 'from-purple-500/10 to-transparent', border: 'border-purple-500/20', glow: 'hover:shadow-[0_0_30px_rgba(192,132,252,0.15)] hover:border-purple-400/40' },
+               { name: 'Python FastAPI', desc: 'Separate secured API', icon: Database, color: 'text-yellow-400', bg: 'from-yellow-500/10 to-transparent', border: 'border-yellow-500/20', glow: 'hover:shadow-[0_0_30px_rgba(250,204,21,0.15)] hover:border-yellow-400/40' },
+               { name: 'Local Demo Rules', desc: 'Sample estimates only', icon: Cpu, color: 'text-purple-400', bg: 'from-purple-500/10 to-transparent', border: 'border-purple-500/20', glow: 'hover:shadow-[0_0_30px_rgba(192,132,252,0.15)] hover:border-purple-400/40' },
                { name: 'Framer Motion', desc: 'Animations', icon: Activity, color: 'text-pink-400', bg: 'from-pink-500/10 to-transparent', border: 'border-pink-500/20', glow: 'hover:shadow-[0_0_30px_rgba(244,114,182,0.15)] hover:border-pink-400/40' },
              ].map((tech, i) => (
                <div key={i} className={`flex flex-col items-center justify-center text-center p-8 rounded-[32px] bg-gradient-to-b ${tech.bg} border ${tech.border} ${tech.glow} hover:-translate-y-2 transition-all duration-300 backdrop-blur-sm`}>
@@ -429,8 +413,8 @@ const LandingPage = () => {
         <div className="relative z-10 max-w-3xl mx-auto">
           <h2 className="text-5xl font-black font-outfit mb-8">Ready to see SevaSync in action?</h2>
           <p className="text-xl text-slate-400 mb-10">Experience the dashboard from the perspective of an emergency commander.</p>
-          <button onClick={handleDemo} className="bg-white text-slate-900 px-10 py-5 rounded-full text-xl font-black transition-all hover:scale-105 shadow-[0_0_40px_rgba(255,255,255,0.3)]">
-            Open Command Center
+          <button onClick={handleDashboardAccess} className="bg-white text-slate-900 px-10 py-5 rounded-full text-xl font-black transition-all hover:scale-105 shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+            Explore Demo →
           </button>
         </div>
       </div>

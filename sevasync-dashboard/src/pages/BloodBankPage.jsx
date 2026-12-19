@@ -170,7 +170,7 @@ const BloodBankPage = ({ bloodDonors = [], setBloodDonors, bloodInventory: backe
       ]);
       if (donorsRes.data) setBloodDonors(donorsRes.data);
       if (inventoryRes.data) setBloodInventory(inventoryRes.data);
-      showNotification("SYSTEM SYNC COMPLETE", "All blood logistics data has been synchronized with the regional database.", "success");
+      showNotification("DEMO DATA REFRESHED", "Sample blood logistics are loaded locally; no regional database was contacted.", "info");
     } catch (error) {
       showNotification("SYNC FAILED", "Unable to reach tactical backend. Check network connection.", "error");
     } finally {

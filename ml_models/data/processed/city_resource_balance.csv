@@ -1,0 +1,26 @@
+city,category,report_count,estimated_demand_units,available_supply_units,surplus_or_gap,coverage_ratio,status
+Ahmedabad,Education,37,1778,5284,3506,2.97,Adequate
+Ahmedabad,Food,50,2556,9291,6735,3.63,Adequate
+Ahmedabad,Medical,38,1974,5738,3764,2.91,Adequate
+Ahmedabad,Shelter,34,1846,6538,4692,3.54,Adequate
+Ahmedabad,Water,33,1591,3731,2140,2.35,Adequate
+Navsari,Education,36,1705,4399,2694,2.58,Adequate
+Navsari,Food,42,2114,5336,3222,2.52,Adequate
+Navsari,Medical,41,2043,5871,3828,2.87,Adequate
+Navsari,Shelter,44,2363,3708,1345,1.57,Adequate
+Navsari,Water,32,1642,5684,4042,3.46,Adequate
+Rajkot,Education,38,1903,4331,2428,2.28,Adequate
+Rajkot,Food,45,1943,4189,2246,2.16,Adequate
+Rajkot,Medical,41,1990,4501,2511,2.26,Adequate
+Rajkot,Shelter,36,1934,5949,4015,3.08,Adequate
+Rajkot,Water,33,1801,5189,3388,2.88,Adequate
+Surat,Education,41,1974,5195,3221,2.63,Adequate
+Surat,Food,37,2205,5104,2899,2.31,Adequate
+Surat,Medical,31,1376,3199,1823,2.32,Adequate
+Surat,Shelter,31,1797,5744,3947,3.2,Adequate
+Surat,Water,49,2510,6487,3977,2.58,Adequate
+Vadodara,Education,47,2675,3821,1146,1.43,Low Buffer
+Vadodara,Food,34,1575,4529,2954,2.88,Adequate
+Vadodara,Medical,40,1845,4260,2415,2.31,Adequate
+Vadodara,Shelter,55,2923,4038,1115,1.38,Low Buffer
+Vadodara,Water,55,2749,3748,999,1.36,Low Buffer

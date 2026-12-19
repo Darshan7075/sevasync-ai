@@ -35,7 +35,7 @@ const InventoryPage = ({ resources, setResources, cityCoordinates }) => {
     try {
       const { data } = await resourceService.create(payload);
       setResources(prev => [data, ...prev]);
-      showNotification("SHIPMENT REGISTERED", "New resource units have been added to the global matrix.");
+      showNotification("DEMO SHIPMENT ADDED", "Sample resource units were added locally for this demo.");
       setIsAddModalOpen(false);
       pagination.setCurrentPage(1);
     } catch (err) {
@@ -419,7 +419,7 @@ const InventoryPage = ({ resources, setResources, cityCoordinates }) => {
            </Modal>
 
            <Modal isOpen={!!activeResource} title="RESOURCE INTELLIGENCE" onClose={() => setActiveResource(null)}>
-              <div className="space-y-8">
+              {activeResource && <div className="space-y-8">
                  <div className="flex items-center gap-6 p-6 bg-slate-50 rounded-[32px] border border-slate-100">
                     <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center text-blue-600 shadow-sm">
                        <Package size={32} />
@@ -445,7 +445,7 @@ const InventoryPage = ({ resources, setResources, cityCoordinates }) => {
                     <button onClick={() => { showNotification("TACTICAL REPORT GENERATED", "Download link sent to command center."); setActiveResource(null); }} className="w-full py-4 bg-slate-900 text-white rounded-2xl font-black uppercase tracking-widest text-[11px] hover:bg-black transition-all">Download Logistics Report</button>
                     <button onClick={() => { showNotification("DECOMMISSIONING FAILED", "Admin override required to remove critical assets.", "error"); setActiveResource(null); }} className="w-full py-4 bg-white border border-rose-100 text-rose-500 rounded-2xl font-black uppercase tracking-widest text-[11px] hover:bg-rose-50 transition-all">Decommission Asset</button>
                  </div>
-              </div>
+              </div>}
            </Modal>
 
     </div>

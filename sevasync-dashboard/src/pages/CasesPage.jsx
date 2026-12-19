@@ -46,7 +46,7 @@ const CasesPage = ({ reports, setReports, volunteers, isLoading }) => {
       prev => prev.map(r => r.id === id ? { ...r, status } : r),
       () => showNotification("LOCAL UPDATE", `Case SS-${id} updated locally. (Server connection required for persistence)`, "info")
     );
-    showNotification("STATUS UPDATED", `Case SS-${id} successfully synced with tactical server.`, "success");
+    showNotification("DEMO STATUS UPDATED", `Sample case SS-${id} updated in this demo only.`, "info");
   };
 
   const handleAIDiagnosis = (c) => {

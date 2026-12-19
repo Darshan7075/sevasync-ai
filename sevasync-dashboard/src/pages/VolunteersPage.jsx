@@ -42,9 +42,11 @@ const AgentCard = memo(({ agent, index, onAssign, onTrack, onSelect, matchScore,
                 }`} />
              </div>
              <div>
-                <h4 className="text-[16px] font-black text-slate-900 leading-tight flex items-center gap-2">
+                <h4 className="text-[16px] font-bold text-[#0F172A] leading-tight flex items-center gap-2">
                   {agent.name}
-                  <span className="text-[10px] font-black bg-blue-50 text-blue-600 px-2 py-0.5 rounded-md">{matchScore}% Match</span>
+                  <span className="text-[11px] font-semibold bg-[#CCFBF1] text-[#0F766E] px-2.5 py-0.5 rounded-full">
+                    {agent.role || agent.skill || 'General'}
+                  </span>
                 </h4>
                 <div className="flex items-center gap-4 mt-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                    <span className="flex items-center gap-1">
@@ -137,36 +139,20 @@ const AgentCard = memo(({ agent, index, onAssign, onTrack, onSelect, matchScore,
              </div>
           </div>
 
-          {/* Tactical Data: Match Score Section */}
-          <div className="bg-blue-600 rounded-[32px] p-8 text-white relative overflow-hidden mb-8 shadow-xl shadow-blue-600/20">
-             <div className="absolute top-0 right-0 p-8 opacity-10">
-                <Sparkles size={80} />
-             </div>
-             
-             <div className="flex justify-between items-end mb-6 relative z-10">
+          {/* Volunteer Summary Section (Real Data Only) */}
+          <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 mb-6 space-y-3">
+             <div className="flex justify-between items-center">
                 <div>
-                   <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80 mb-1">Match Score</p>
-                   <h2 className="text-[44px] font-black leading-none">{matchScore}%</h2>
+                   <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">Primary Skill</p>
+                   <h3 className="text-lg font-bold text-[#0F172A]">{agent.role || agent.skill || 'Generalist'}</h3>
                 </div>
+                <span className="px-3 py-1 rounded-full bg-[#CCFBF1] text-[#0F766E] text-xs font-semibold">
+                   {agent.history || agent.tasks_completed || 0} Tasks
+                </span>
              </div>
-
-             <div className="space-y-4 relative z-10">
-                <p className="text-[9px] font-black uppercase tracking-[0.3em] opacity-60">Why this match?</p>
-                <div className="grid grid-cols-1 gap-3">
-                   {[
-                      { label: 'Nearby Location', active: true },
-                      { label: 'Available Immediately', active: true },
-                      { label: 'Has Transport', active: agent.transport && agent.transport !== 'None' },
-                      { label: 'High Reliability', active: agent.rating >= 4.5 }
-                   ].map((item, idx) => (
-                      <div key={idx} className={`flex items-center gap-3 ${item.active ? 'opacity-100' : 'opacity-30'}`}>
-                         <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${item.active ? 'border-white/40 bg-white/10' : 'border-white/10'}`}>
-                            <CheckCircle2 size={12} />
-                         </div>
-                         <span className="text-[11px] font-bold uppercase tracking-widest">{item.label}</span>
-                      </div>
-                   ))}
-                </div>
+             <div className="grid grid-cols-2 gap-2 text-xs text-[#64748B] pt-2 border-t border-[#E2E8F0]">
+                <span>Rating: <strong className="text-[#0F172A]">{agent.rating ?? 'N/A'}</strong></span>
+                <span>Status: <strong className="text-[#0F172A]">{agent.status || 'Active'}</strong></span>
              </div>
           </div>
 
@@ -175,8 +161,8 @@ const AgentCard = memo(({ agent, index, onAssign, onTrack, onSelect, matchScore,
              <div className="space-y-1">
                 <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest">Location</p>
                 <div className="flex items-center gap-2 text-slate-600">
-                   <MapPin size={14} className="text-blue-500" />
-                   <span className="text-[12px] font-bold">{agent.city || agent.location} (1.9km)</span>
+                   <MapPin size={14} className="text-[#0F766E]" />
+                   <span className="text-[12px] font-bold">{agent.city || agent.location || 'Unspecified'}</span>
                 </div>
              </div>
              <div className="space-y-1">
@@ -298,12 +284,19 @@ const VolunteersPage = ({ volunteers, setVolunteers, cityCoordinates, setNotific
 
   const { currentPage, setCurrentPage, paginatedItems: paginatedVolunteers, totalPages } = usePagination(filteredVolunteers, agentsPerPage, [debouncedSearch, selectedCity, selectedStatus]);
 
-  const stats = useMemo(() => ({
-    total: (volunteers || []).length,
-    active: (volunteers || []).filter(v => v.status === 'Active' || !v.status).length,
-    deployed: (volunteers || []).filter(v => v.status === 'Mission Active' || v.status === 'On Task').length,
-    avgRating: 4.8
-  }), [volunteers]);
+  const stats = useMemo(() => {
+    const list = volunteers || [];
+    const rated = list.filter((v) => typeof v.rating === 'number' && !Number.isNaN(v.rating));
+    const avg = rated.length
+      ? Number((rated.reduce((s, v) => s + v.rating, 0) / rated.length).toFixed(2))
+      : 0;
+    return {
+      total: list.length,
+      active: list.filter((v) => v.status === 'Active' || !v.status).length,
+      deployed: list.filter((v) => v.status === 'Mission Active' || v.status === 'On Task').length,
+      avgRating: avg,
+    };
+  }, [volunteers]);
 
   return (
     <div className="p-8 space-y-8 animate-fade-in max-w-[1800px] mx-auto pb-24 relative">
@@ -316,20 +309,18 @@ const VolunteersPage = ({ volunteers, setVolunteers, cityCoordinates, setNotific
          
          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
             <div className="flex items-start gap-6">
-               <div className="w-20 h-20 rounded-[28px] bg-blue-600 flex items-center justify-center text-white shadow-2xl shadow-blue-500/40 relative">
-                  <div className="absolute inset-0 rounded-[28px] bg-blue-400 animate-ping opacity-20" />
-                  <Target size={36} className="relative z-10" />
+               <div className="w-16 h-16 rounded-2xl bg-[#0F766E] flex items-center justify-center text-white shadow-sm">
+                  <Target size={30} />
                </div>
                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                     <h1 className="text-[42px] font-black tracking-tighter text-slate-900 leading-none">Deployment Hub</h1>
-                     <div className="flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full border border-emerald-100 text-[10px] font-black tracking-widest uppercase">
-                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        Live System Active
-                     </div>
+                  <div className="flex items-center gap-3 mb-1">
+                     <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">Volunteer Directory</h1>
+                     <span className="px-3 py-1 bg-[#CCFBF1] text-[#0F766E] rounded-full text-xs font-semibold">
+                        {stats.total} Total
+                     </span>
                   </div>
-                  <p className="text-slate-500 text-lg font-medium max-w-2xl">
-                     Intelligent resource monitoring, volunteer mobilization, and live mission tracking center for active emergency response.
+                  <p className="text-[#64748B] text-sm max-w-2xl">
+                     Manage registered volunteers, filter by city or status, and assign responders to active cases.
                   </p>
                </div>
             </div>

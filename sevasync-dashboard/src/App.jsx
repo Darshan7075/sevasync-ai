@@ -1,30 +1,24 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import Sidebar from './components/Sidebar.jsx';
 import Navbar from './components/Navbar.jsx';
+import DemoModeBanner from './components/DemoModeBanner.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import LandingPage from './pages/LandingPage.jsx';
 import ReportsPage from './pages/ReportsPage.jsx';
 import VolunteersPage from './pages/VolunteersPage.jsx';
 import NGOsPage from './pages/NGOsPage.jsx';
 import ResourcesPage from './pages/ResourcesPage.jsx';
-import LoginPage from './pages/LoginPage.jsx';
-import SignupPage from './pages/SignupPage.jsx';
+import AnalyticsPage from './pages/AnalyticsPage.jsx';
+import InventoryPage from './pages/InventoryPage.jsx';
 import BloodBankPage from './pages/BloodBankPage.jsx';
 import TasksPage from './pages/TasksPage.jsx';
 import AlertsPage from './pages/AlertsPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
 import UsersPage from './pages/UsersPage.jsx';
-import GenericModule from './pages/GenericModule.jsx';
-import VolunteerDashboard from './pages/VolunteerDashboard.jsx';
-
-import { reportService, volunteerService, bloodService, resourceService } from './services/api.js';
-import { useAuth } from './context/AuthContext';
-import { 
-  Activity, Droplet, History, Bell, 
-  Settings as SettingsIcon, UserCog, Upload, Briefcase, Map as MapIcon,
-  MessageSquare
-} from 'lucide-react';
+import AIInsightsPage from './pages/AIInsightsPage.jsx';
+import HowItWorksPage from './pages/HowItWorksPage.jsx';
+import { communityReports, resources as sampleResources, volunteers as sampleVolunteers } from './data/mockData.js';
 import './index.css';
 
 const cityCoordinates = {
@@ -40,23 +34,13 @@ const cityCoordinates = {
   Navsari: [20.9467, 72.9520]
 };
 
-const ProtectedRoute = ({ children }) => {
-  const { user, loading } = useAuth();
-  if (loading) return (
-    <div className="flex-1 flex items-center justify-center bg-white h-screen">
-      <div className="w-10 h-10 border-2 border-[#f1f3f4] border-t-[#1a73e8] rounded-full animate-spin"></div>
-    </div>
-  );
-  if (!user) return <Navigate to="/login" />;
-  return children;
-};
-
-const Layout = ({ isSidebarOpen, toggleSidebar }) => {
+const Layout = ({ isSidebarOpen, toggleSidebar, notificationsCount }) => {
   return (
-    <div className="flex h-screen overflow-hidden font-sans antialiased bg-[#f8fafc]">
+    <div className="flex h-screen overflow-hidden font-sans antialiased bg-[#F7F8F6]">
       <Sidebar isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
       <div className="flex-1 flex flex-col h-screen overflow-hidden relative">
-        <Navbar toggleSidebar={toggleSidebar} />
+        <Navbar toggleSidebar={toggleSidebar} notificationsCount={notificationsCount} />
+        <DemoModeBanner />
         <main className="flex-1 overflow-y-auto scroll-smooth">
           <Outlet />
         </main>
@@ -67,153 +51,49 @@ const Layout = ({ isSidebarOpen, toggleSidebar }) => {
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [reports, setReports] = useState(() => {
-    const saved = localStorage.getItem('reports');
-    if (saved) return JSON.parse(saved);
-    return [];
-  });
-
-  useEffect(() => {
-    localStorage.setItem('reports', JSON.stringify(reports));
-  }, [reports]);
-
-  useEffect(() => {
-    const handleReportsStorage = (e) => {
-      if (e.key === 'reports' && e.newValue) {
-        setReports(JSON.parse(e.newValue));
-      }
-    };
-    window.addEventListener('storage', handleReportsStorage);
-    return () => window.removeEventListener('storage', handleReportsStorage);
-  }, []);
-  const [volunteers, setVolunteers] = useState([]);
-  const [resources, setResources] = useState([]);
-  const [ngos, setNgos] = useState([]);
-  const [bloodDonors, setBloodDonors] = useState([]);
-  const [bloodInventory, setBloodInventory] = useState([]);
-  const [supplyOrders, setSupplyOrders] = useState(() => {
-    const saved = localStorage.getItem('supplyOrders');
-    if (saved) return JSON.parse(saved);
-    return [
-      { id: 'REQ-9912', volunteer: 'Active Agent', item: '50x Food Packages', status: 'Delivered', time: '2h ago', urgency: 'Low', location: 'Vadodara' },
-      { id: 'REQ-9943', volunteer: 'Active Agent', item: '10x Medical Kits', status: 'Transit', time: '15m ago', urgency: 'High', location: 'Surat' }
-    ];
-  });
-
-  useEffect(() => {
-    localStorage.setItem('supplyOrders', JSON.stringify(supplyOrders));
-  }, [supplyOrders]);
+  const [reports, setReports] = useState(() => communityReports.map((report) => ({ ...report, status: 'Pending' })));
+  const [volunteers, setVolunteers] = useState(() => sampleVolunteers.map((volunteer) => ({ ...volunteer })));
+  const [resources, setResources] = useState(() => sampleResources.map((resource) => ({ ...resource })));
+  const [ngos, setNgos] = useState([
+    { name: 'Community Relief Network', mission: 'Emergency supplies and field response', sector: 'Medical', coverage: 'Ahmedabad', rating: 4.8, activeMissions: 8, responseTime: '20m', members: 240 },
+    { name: 'Coastal Response Collective', mission: 'Flood readiness and family support', sector: 'Rescue', coverage: 'Surat', rating: 4.6, activeMissions: 5, responseTime: '35m', members: 180 },
+    { name: 'Gujarat Community Aid', mission: 'Food security and essential resources', sector: 'Nutrition', coverage: 'Vadodara', rating: 4.7, activeMissions: 6, responseTime: '28m', members: 310 },
+  ]);
+  const [bloodDonors, setBloodDonors] = useState([
+    { id: 'demo-donor-1', name: 'Aarav Patel', bloodGroup: 'O+', city: 'Ahmedabad', available: true, lastDonation: '2026-10-12' },
+    { id: 'demo-donor-2', name: 'Mira Shah', bloodGroup: 'A-', city: 'Surat', available: true, lastDonation: '2026-09-25' },
+    { id: 'demo-donor-3', name: 'Ishaan Mehta', bloodGroup: 'B+', city: 'Vadodara', available: false, lastDonation: '2026-11-03' },
+    { id: 'demo-donor-4', name: 'Anaya Desai', bloodGroup: 'AB+', city: 'Rajkot', available: true, lastDonation: '2026-08-19' },
+  ]);
+  const [bloodInventory, setBloodInventory] = useState([
+    { blood_group: 'A+', units_available: 18 }, { blood_group: 'A-', units_available: 7 },
+    { blood_group: 'B+', units_available: 14 }, { blood_group: 'B-', units_available: 5 },
+    { blood_group: 'O+', units_available: 24 }, { blood_group: 'O-', units_available: 9 },
+    { blood_group: 'AB+', units_available: 11 }, { blood_group: 'AB-', units_available: 4 },
+  ]);
+  const [supplyOrders, setSupplyOrders] = useState([
+    { id: 'DEMO-9912', volunteer: 'Sample Volunteer', item: '50x Food Packages', status: 'Delivered', time: '2h ago', urgency: 'Low', location: 'Vadodara' },
+    { id: 'DEMO-9943', volunteer: 'Sample Volunteer', item: '10x Medical Kits', status: 'In Transit', time: '15m ago', urgency: 'High', location: 'Surat' },
+  ]);
 
   const [isLoading, setIsLoading] = useState(true);
-  const [notifications, setNotifications] = useState(() => {
-    const saved = localStorage.getItem('tactical_alerts');
-    if (saved) return JSON.parse(saved);
-    return [
+  const [notifications, setNotifications] = useState(() => [
       { id: 1, type: 'CRITICAL', category: 'Mission', title: 'New Emergency Report', message: 'Medical emergency reported in Sector-07. Urgent triage required.', time: '2m ago', iconName: 'ShieldAlert', color: 'text-rose-500', bg: 'bg-rose-50' },
       { id: 2, type: 'SUCCESS', category: 'Logistics', title: 'Resource Dispatched', message: '120 units of Food Packs successfully dispatched to Ahmedabad Hub.', time: '14m ago', iconName: 'Truck', color: 'text-emerald-500', bg: 'bg-emerald-50' },
-      { id: 3, type: 'INFO', category: 'Personnel', title: 'Task Completed', message: 'Agent Rahul Sharma finished the debris clearance mission in Bhopal.', time: '1h ago', iconName: 'CheckCircle2', color: 'text-blue-500', bg: 'bg-blue-50' },
+      { id: 3, type: 'INFO', category: 'Personnel', title: 'Task Completed', message: 'A sample volunteer finished a demo task in Bhopal.', time: '1h ago', iconName: 'CheckCircle2', color: 'text-blue-500', bg: 'bg-blue-50' },
       { id: 4, type: 'WARNING', category: 'Resources', title: 'Low Stock Alert', message: 'Oxygen Cylinders in Surat storage falling below 15% threshold.', time: '3h ago', iconName: 'AlertTriangle', color: 'text-amber-500', bg: 'bg-amber-50' },
       { id: 5, type: 'SUCCESS', category: 'Resources', title: 'Inventory Restored', message: 'Blood Bank Inventory updated. 50 units of O+ added to central stock.', time: '5h ago', iconName: 'RefreshCw', color: 'text-emerald-500', bg: 'bg-emerald-50' },
-      { id: 6, type: 'INFO', category: 'Mission', title: 'New Volunteer Request', message: 'Devansh Panchal applied for Field Lead role in Sector-02.', time: '6h ago', iconName: 'UserPlus', color: 'text-indigo-500', bg: 'bg-indigo-50' },
-    ];
-  });
+      { id: 6, type: 'INFO', category: 'Mission', title: 'New Volunteer Request', message: 'A sample volunteer applied for a demo role in Sector-02.', time: '6h ago', iconName: 'UserPlus', color: 'text-indigo-500', bg: 'bg-indigo-50' },
+  ]);
 
-  useEffect(() => {
-    localStorage.setItem('tactical_alerts', JSON.stringify(notifications));
-  }, [notifications]);
-
-  const [emergencyRequests, setEmergencyRequests] = useState(() => {
-    const saved = localStorage.getItem('blood_emergency_requests');
-    if (saved) return JSON.parse(saved);
-    return [
+  const [emergencyRequests, setEmergencyRequests] = useState(() => [
       { id: 1, type: 'AB+', volume: '5 Units', urgency: 'CRITICAL', target: 'VADODARA CIVIL HOSPITAL', sector: 'SECTOR 7 • DISPATCH NODE', status: 'Pending' },
       { id: 2, type: 'O-', volume: '8 Units', urgency: 'HIGH', target: 'AHMEDABAD CIVIL HOSPITAL', sector: 'SECTOR 2 • DISPATCH NODE', status: 'Pending' },
       { id: 3, type: 'B+', volume: '12 Units', urgency: 'MEDIUM', target: 'SURAT EMERGENCY CLINIC', sector: 'SECTOR 4 • SUPPLY NODE', status: 'Pending' },
       { id: 4, type: 'A+', volume: '3 Units', urgency: 'LOW', target: 'RAJKOT METRO HOSPITAL', sector: 'SECTOR 9 • REGIONAL NODE', status: 'Pending' }
-    ];
-  });
-
-  useEffect(() => {
-    localStorage.setItem('blood_emergency_requests', JSON.stringify(emergencyRequests));
-  }, [emergencyRequests]);
-
-  useEffect(() => {
-    const handleStorage = (e) => {
-      if (e.key === 'supplyOrders' && e.newValue) {
-        setSupplyOrders(JSON.parse(e.newValue));
-      }
-      if (e.key === 'tactical_alerts' && e.newValue) {
-        setNotifications(JSON.parse(e.newValue));
-      }
-      if (e.key === 'blood_emergency_requests' && e.newValue) {
-        setEmergencyRequests(JSON.parse(e.newValue));
-      }
-    };
-    window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
-  }, []);
-
-  const { user } = useAuth();
+  ]);
 
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
-
-  const fetchBackendData = async () => {
-    try {
-      const [reportsRes, volunteersRes, bloodRes, inventoryRes, resourcesRes] = await Promise.all([
-        reportService.getAll(),
-        volunteerService.getAll(),
-        bloodService.getDonors(),
-        bloodService.getInventory(),
-        resourceService.getAll()
-      ]);
-      
-      let hasData = false;
-      if (reportsRes.data && reportsRes.data.length > 0) {
-        setReports(prev => {
-           const prevMap = new Map(prev.map(r => [r.id.toString(), r]));
-           reportsRes.data.forEach(r => prevMap.set(r.id.toString(), r));
-           return Array.from(prevMap.values());
-        });
-        hasData = true;
-      }
-      if (volunteersRes.data && volunteersRes.data.length > 0) {
-        setVolunteers(volunteersRes.data.map(v => ({
-          id: v.id,
-          name: v.name,
-          role: v.skill,
-          city: v.location,
-          status: v.availability,
-          rating: v.rating,
-          history: v.tasks_completed
-        })));
-        hasData = true;
-      }
-      if (bloodRes.data && bloodRes.data.length > 0) {
-        setBloodDonors(bloodRes.data.map(d => ({
-          id: d.id,
-          name: d.name,
-          bloodGroup: d.blood_group,
-          city: d.city,
-          available: d.availability === 'Available',
-          lastDonation: d.last_donation_date,
-          contact: d.contact
-        })));
-        hasData = true;
-      }
-      if (inventoryRes.data && inventoryRes.data.length > 0) {
-        setBloodInventory(inventoryRes.data);
-        hasData = true;
-      }
-      if (resourcesRes.data && resourcesRes.data.length > 0) {
-        setResources(resourcesRes.data);
-        hasData = true;
-      }
-      return hasData;
-    } catch (error) {
-      console.warn("Backend connection failed, falling back to CSV data.");
-      return false;
-    }
-  };
 
   useEffect(() => {
     const Papa = window.Papa;
@@ -223,8 +103,6 @@ function App() {
     }
 
     const load = async () => {
-      await fetchBackendData();
-      
       try {
         const [reportsData, volunteersData, resourcesData, ngosData, bloodData] = await Promise.all([
           fetch('/community_reports_1000.csv').then(res => res.text()),
@@ -328,57 +206,6 @@ function App() {
     load();
   }, []);
 
-  useEffect(() => {
-    const ws = new WebSocket('ws://localhost:8000/ws/global_app');
-    ws.onmessage = (event) => {
-      try {
-        const payload = JSON.parse(event.data);
-        if (payload.event === 'notification') {
-          const actionData = JSON.parse(payload.message);
-          if (actionData.type === 'CLAIM_MISSION') {
-             setReports(prev => prev.map(r => r.id.toString() === actionData.missionId.toString() ? { ...r, status: 'In Progress' } : r));
-             setNotifications(prev => [
-               {
-                 id: Date.now(),
-                 type: 'INFO',
-                 category: 'Mission',
-                 title: 'Mission Claimed',
-                 message: `Mission ${actionData.missionId} claimed by ${actionData.volunteer}`,
-                 time: 'Just Now',
-                 iconName: 'Users',
-                 color: 'text-indigo-500',
-                 bg: 'bg-indigo-50'
-               },
-               ...prev
-             ]);
-             alert(`[TELEMETRY] Mission claimed by ${actionData.volunteer}`);
-          } else if (actionData.type === 'UPDATE_STATUS') {
-             setReports(prev => prev.map(r => r.id.toString() === actionData.missionId.toString() ? { ...r, status: actionData.status } : r));
-             setNotifications(prev => [
-               {
-                 id: Date.now(),
-                 type: 'SUCCESS',
-                 category: 'Mission',
-                 title: 'Mission Status Updated',
-                 message: `Mission ${actionData.missionId} status updated to ${actionData.status}`,
-                 time: 'Just Now',
-                 iconName: 'CheckCircle2',
-                 color: 'text-emerald-500',
-                 bg: 'bg-emerald-50'
-               },
-               ...prev
-             ]);
-             alert(`[TELEMETRY] Mission status updated: ${actionData.status}`);
-          }
-        }
-      } catch (e) {
-        console.warn("Telemetry frame parse error.");
-      }
-    };
-    return () => ws.close();
-  }, []);
-
-
   const sharedProps = { 
     reports, setReports, 
     volunteers, setVolunteers, 
@@ -397,23 +224,27 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup" element={<SignupPage />} />
-        <Route path="/volunteer-dashboard" element={<ProtectedRoute><VolunteerDashboard {...sharedProps} /></ProtectedRoute>} />
+        <Route path="/login" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/signup" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/volunteer-dashboard" element={<Navigate to="/dashboard" replace />} />
 
-        <Route element={<ProtectedRoute><Layout isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar} /></ProtectedRoute>}>
+        <Route element={<Layout isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar} notificationsCount={notifications.length} />}>
           <Route path="/dashboard" element={<Dashboard {...sharedProps} />} />
+          <Route path="/analytics" element={<AnalyticsPage {...sharedProps} />} />
           <Route path="/reports" element={<ReportsPage {...sharedProps} />} />
           <Route path="/tasks" element={<TasksPage {...sharedProps} />} />
           <Route path="/volunteers" element={<VolunteersPage {...sharedProps} />} />
           <Route path="/ngos" element={<NGOsPage {...sharedProps} />} />
           <Route path="/resources" element={<ResourcesPage {...sharedProps} />} />
+          <Route path="/inventory" element={<InventoryPage {...sharedProps} />} />
           <Route path="/blood-bank" element={<BloodBankPage {...sharedProps} />} />
           <Route path="/alerts" element={<AlertsPage {...sharedProps} />} />
+          <Route path="/ai-insights" element={<AIInsightsPage {...sharedProps} />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/settings" element={<SettingsPage {...sharedProps} />} />
           <Route path="/users" element={<UsersPage {...sharedProps} />} />
         </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </BrowserRouter>
   );

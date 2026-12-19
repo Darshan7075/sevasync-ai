@@ -56,7 +56,7 @@ const SettingsPage = () => {
         settingsService.updateSetting('biometricOverride', settings.biometricOverride, 'Security')
       ]);
       window.dispatchEvent(new CustomEvent('settingsUpdated', { detail: settings }));
-      alert('SYSTEM INTELLIGENCE & SECURITY SYNCED SUCCESSFULLY');
+      alert('Demo settings updated in this browser only. Production settings were not changed.');
     } catch (err) {
       alert('SYNC FAILED: Check backend connection');
     } finally {

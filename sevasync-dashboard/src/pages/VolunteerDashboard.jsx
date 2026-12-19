@@ -11,7 +11,7 @@ import { MapContainer, TileLayer, Marker, Popup, Polyline } from 'react-leaflet'
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useAuth } from '../context/AuthContext';
-import { reportService, volunteerService, chatService } from '../services/api';
+import { reportService, volunteerService, chatService, authenticatedWebSocketUrl } from '../services/api';
 
 const TacticalClock = () => {
   const [time, setTime] = useState(new Date());
@@ -150,8 +150,9 @@ const VolunteerDashboard = ({ reports, setReports, resources, supplyOrders, setS
 
 
   useEffect(() => {
+    if (!user) return undefined;
     setWsStatus('CONNECTING...');
-    const ws = new WebSocket('ws://localhost:8000/ws/volunteer_node');
+    const ws = new WebSocket(authenticatedWebSocketUrl('/ws/volunteer_node'));
     ws.onopen = () => {
       setWsStatus('CONNECTED (SECURE)');
       setSocket(ws);
@@ -160,7 +161,7 @@ const VolunteerDashboard = ({ reports, setReports, resources, supplyOrders, setS
       setWsStatus('LOCAL OFFLINE NODE');
     };
     return () => ws.close();
-  }, []);
+  }, [user?.id]);
 
   const [now, setNow] = useState(Date.now());
   const orderStartTimes = useRef(JSON.parse(localStorage.getItem('orderStartTimes') || '{}'));

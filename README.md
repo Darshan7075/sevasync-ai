@@ -1,47 +1,17 @@
-# 🛡️ SevaSyncAI: Tactical Command & Mission Control
+# SevaSync AI
 
-**SevaSyncAI** is a high-fidelity, agentic mission control platform designed for real-time crisis management, resource logistics, and community synchronization. Built with a "Command Center" aesthetic, it provides mission commanders with the tools needed to triage emergencies, track field agents, and optimize resource distribution.
+SevaSync AI contains two application stacks. The original GitHub Next.js frontend and API remain in `frontend/` and `backend/`. The newer Vite dashboard and its FastAPI/ML API are kept alongside them in `sevasync-dashboard/`, `ai-backend/`, and `ml_models/`.
 
-## 🚀 Key Modules
+## New dashboard and AI API
 
-- **📡 Strategic Dashboard**: Real-time map intelligence with live asset tracking and crisis telemetry.
-- **🛡️ Mission Matrix**: Tactical triage of field reports and autonomous dispatch protocols.
-- **📦 Logistics Hub**: High-precision inventory management for critical resources (Oxygen, Food, Medical).
-- **🩸 Blood Command**: Real-time donor matrix and inventory synchronization.
-- **👥 Personnel Matrix**: Agent directory with dynamic access control and audit logging.
-- **🔔 Alerts Hub**: Intelligence stream with live telemetry monitoring and mission briefings.
+- Dashboard: `sevasync-dashboard/` (Vite, React)
+- FastAPI service: `ai-backend/`
+- ML code, tested model artifacts, and sanitized processed datasets: `ml_models/`
 
-## 🛠️ Technology Stack
+Run the dashboard with `npm ci` and `npm run dev` from `sevasync-dashboard/`. Run the API from `ai-backend/` with `uvicorn main:app --reload`; install its dependencies from `requirements.txt` first. The dashboard reads `VITE_API_URL`, and the API reads `ALLOWED_ORIGINS` and `DATABASE_URL`.
 
-- **Frontend**: React, Vite, Framer Motion (Animations), Lucide React (Icons), Leaflet (Maps).
-- **Backend**: Python, Flask, SQLite (Tactical Data persistence).
-- **Styling**: Vanilla CSS, Modern Design System with Glassmorphism.
+See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for deployment configuration and production safety requirements.
 
-## 📦 Installation & Setup
+## Data and secrets
 
-1. **Clone the repository**:
-   ```bash
-   git clone <your-repo-url>
-   ```
-
-2. **Frontend Setup**:
-   ```bash
-   cd sevasync-dashboard
-   npm install
-   npm run dev
-   ```
-
-3. **Backend Setup**:
-   ```bash
-   cd backend
-   pip install -r requirements.txt
-   python main.py
-   ```
-
-## 🌍 Deployment
-
-- **Frontend**: Optimized for [Vercel](https://vercel.com).
-- **Backend**: Recommended for [Render](https://render.com) or [Railway](https://railway.app) for data persistence.
-
----
-**Developed for the Google Hackathon 2026** ⚡🚀🛡️
+Local `.env` files, `past.env*`, virtual environments, build output, and database files are excluded from Git. The dashboard's public sample CSVs are sanitized; model runtime data contains no volunteer contact fields. Never add API keys or production database URLs to source control.
